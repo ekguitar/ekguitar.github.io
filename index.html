@@ -216,7 +216,8 @@ label.fld > select{width:100%}
 .tg-table th,.tg-table td{border:1px solid var(--line);padding:5px 8px;text-align:center}
 .tg-table th{background:var(--sunk);font-weight:600}
 .tab-wrap{overflow-x:auto;padding-bottom:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.tab-wrap svg{display:block;max-width:none}
+.tab-wrap svg{display:block;max-width:100%;height:auto}
+.tab-row + .tab-row{border-top:1px dashed var(--line)}
 .tab-ln{stroke:var(--muted);stroke-width:1;opacity:.55}
 .tab-bar{stroke:var(--ink);stroke-width:1.4;opacity:.7}
 .tab-tag{font-family:var(--f-mono);font-size:13px;font-weight:700;fill:var(--ink)}
@@ -779,7 +780,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
 
   </main>
   <div class="sheet-view" id="sheet-view" role="dialog" aria-label="ดูแผ่นเพลงเต็มจอ"><div class="sv-bar"><span class="sv-live" id="sv-live"></span><button class="btn sm" id="sv-stop" hidden>■ หยุด</button><button class="btn sm" id="sv-zoom">📄 ทั้งหน้า</button><button class="btn sm" id="sv-fs" hidden>⛶ เต็มจอ</button><button class="btn sm" id="sv-close">✕ ปิด</button></div><div class="sheet-pic" id="sv-pic"><img id="sv-img" alt="แผ่นเพลง"></div></div>
-  <footer>ฉบับ 21/12/2569 · บท 6 ลายเกาเพลง คำเชยๆ (การ์ดฝึกอ่านแท็ป) · ฉบับ 19/12/2569 · ปุ่มสำรอง / ย้ายข้อมูล + แอปฉบับแยกสำหรับ iPad / iPhone · ฉบับ 17/12/2569 (2) · เรียงตารางซ้อมใหม่: ไล่ไมเนอร์สลับวันกับทดสอบเปลี่ยนคอร์ด + แยก ลายเกา บท 1 / ฟิงเกอร์สไตล์ บท 5 · ฉบับ 17/12/2569 · บท 5 ฟิงเกอร์สไตล์พื้นฐาน: เบสสลับ / Pinch / Travis (การ์ดฝึกอ่านแท็ป) · ฉบับ 16/12/2569 · ดูแผ่นเพลง: ปุ่มสลับ ทั้งหน้า / เต็มกว้าง / ขยาย + ปุ่มเต็มจอ · ฉบับ 14/12/2569 · การ์ดไล่คอร์ดไมเนอร์ Am → Gm (แท็บคอร์ดทาบ) + คอร์ด Cm, Gm · ฉบับ 25/11/2569 (23) · ใส่ลิงก์คลิปครบทุกเพลงแล้ว (เพิ่ม 21 เพลง) · ฉบับ 25/11/2569 (2) · ใส่ลิงก์คลิป รักกินไม่ได้ · ฉบับ 25/11/2569 · เพิ่มเพลง รักกินไม่ได้ – STER + คอร์ด F#m, F# · ฉบับ 20/11/2569 · ปักหมุดท่อนบนแผ่นเพลง (จุดส้มวิ่งตามตอนเล่นตามเพลง) + ปุ่ม −1/+1 BPM · ฉบับ 19/11/2569 (12) · ช่องค้นหาเพลง · หนังสือเล่มเก่า – คิงส์ ชนาวิทย์ · แก้รูปแผ่นเพลงหายตอนอัปหลายรูป + ดึงรูปที่ค้างกลับมา · เพิ่ม ใจร้าย + พิพิธภัณฑ์ (ILLSLICK) · บันทึกได้แม้บางรูปยังไม่เลือกเพลง · อัปแผ่นเพลงหลายเพลงพร้อมกัน + รายชื่อเพลงที่ยังไม่มีแผ่นเพลง · เพิ่ม ทางผ่าน – Big Ass · ทางผ่าน – PURE คงเดิม · ตั้งชื่อเพลง เกินคำว่ารัก – Clash · รักแท้ – Labanoon · เพิ่ม 5 เพลง Big Ass · ทิ้งไว้ในใจ (แกะใหม่) · ช่องใส่รูปแผ่นเพลง · ไล่เฉียงจบรอบหยุดเอง · แนวนอนครบสาย 6 หยุดเอง · สลับนิ้วเดินแบบแนวตั้ง · เพิ่มเพลง ซ่อนกลิ่น · เพลงที่เธอไม่ฟัง · ไม่เป็นรอง · หนังสือเล่มเก่า · นอกจากชื่อฉัน (คลิป) · ทำได้เพียง · ห้องนอน · ทางผ่าน · ข้างกัน · ดาวหางฮัลเลย์ · ดวงดาวแห่งรัก · คู่ชีวิต · ใจเหลือเหลือ · เธอไม่เคยเป็นแฟนเก่า (แกะใหม่) · ปุ่มคลิปสีแดง · แนวตั้งเลื่อนทีละเฟรต · ฝึกอ่านแท็ป + วิธีอ่าน · ตารางเช้า 60 + เย็น 30 · ฝึก F + Bm รอบเดียว</footer>
+  <footer>ฉบับ 23/12/2569 · แท็ปขึ้นบรรทัดใหม่ให้พอดีจอ ไม่ต้องเลื่อนซ้ายขวา + จอเลื่อนตามไฟวิ่ง · ฉบับ 21/12/2569 · บท 6 ลายเกาเพลง คำเชยๆ (การ์ดฝึกอ่านแท็ป) · ฉบับ 19/12/2569 · ปุ่มสำรอง / ย้ายข้อมูล + แอปฉบับแยกสำหรับ iPad / iPhone · ฉบับ 17/12/2569 (2) · เรียงตารางซ้อมใหม่: ไล่ไมเนอร์สลับวันกับทดสอบเปลี่ยนคอร์ด + แยก ลายเกา บท 1 / ฟิงเกอร์สไตล์ บท 5 · ฉบับ 17/12/2569 · บท 5 ฟิงเกอร์สไตล์พื้นฐาน: เบสสลับ / Pinch / Travis (การ์ดฝึกอ่านแท็ป) · ฉบับ 16/12/2569 · ดูแผ่นเพลง: ปุ่มสลับ ทั้งหน้า / เต็มกว้าง / ขยาย + ปุ่มเต็มจอ · ฉบับ 14/12/2569 · การ์ดไล่คอร์ดไมเนอร์ Am → Gm (แท็บคอร์ดทาบ) + คอร์ด Cm, Gm · ฉบับ 25/11/2569 (23) · ใส่ลิงก์คลิปครบทุกเพลงแล้ว (เพิ่ม 21 เพลง) · ฉบับ 25/11/2569 (2) · ใส่ลิงก์คลิป รักกินไม่ได้ · ฉบับ 25/11/2569 · เพิ่มเพลง รักกินไม่ได้ – STER + คอร์ด F#m, F# · ฉบับ 20/11/2569 · ปักหมุดท่อนบนแผ่นเพลง (จุดส้มวิ่งตามตอนเล่นตามเพลง) + ปุ่ม −1/+1 BPM · ฉบับ 19/11/2569 (12) · ช่องค้นหาเพลง · หนังสือเล่มเก่า – คิงส์ ชนาวิทย์ · แก้รูปแผ่นเพลงหายตอนอัปหลายรูป + ดึงรูปที่ค้างกลับมา · เพิ่ม ใจร้าย + พิพิธภัณฑ์ (ILLSLICK) · บันทึกได้แม้บางรูปยังไม่เลือกเพลง · อัปแผ่นเพลงหลายเพลงพร้อมกัน + รายชื่อเพลงที่ยังไม่มีแผ่นเพลง · เพิ่ม ทางผ่าน – Big Ass · ทางผ่าน – PURE คงเดิม · ตั้งชื่อเพลง เกินคำว่ารัก – Clash · รักแท้ – Labanoon · เพิ่ม 5 เพลง Big Ass · ทิ้งไว้ในใจ (แกะใหม่) · ช่องใส่รูปแผ่นเพลง · ไล่เฉียงจบรอบหยุดเอง · แนวนอนครบสาย 6 หยุดเอง · สลับนิ้วเดินแบบแนวตั้ง · เพิ่มเพลง ซ่อนกลิ่น · เพลงที่เธอไม่ฟัง · ไม่เป็นรอง · หนังสือเล่มเก่า · นอกจากชื่อฉัน (คลิป) · ทำได้เพียง · ห้องนอน · ทางผ่าน · ข้างกัน · ดาวหางฮัลเลย์ · ดวงดาวแห่งรัก · คู่ชีวิต · ใจเหลือเหลือ · เธอไม่เคยเป็นแฟนเก่า (แกะใหม่) · ปุ่มคลิปสีแดง · แนวตั้งเลื่อนทีละเฟรต · ฝึกอ่านแท็ป + วิธีอ่าน · ตารางเช้า 60 + เย็น 30 · ฝึก F + Bm รอบเดียว</footer>
 </div>
 
 <script>
@@ -2265,15 +2266,18 @@ function buildTab(){
   tabBars.forEach((b, bi) => b.notes.forEach(n => { const i = tabFlat.length; tabFlat.push(Object.assign({bi, t}, n)); tabStart[t] = i; for (let k=0;k<n.d;k++) tabCover[t+k] = i; t += n.d; }));
   tabT = t;
 }
-function tabSVG(){
-  const sw = 30, padL = 46, top = 34, sp = 17, barPad = 14, hasP = tabFlat.some(n => n.p);
-  const barW = tabBars.map(b => b.notes.reduce((a,n) => a + n.d, 0) * sw + barPad * 2);
-  const w = padL + barW.reduce((a,b) => a + b, 0) + 8, h = top + sp*5 + (hasP ? 40 : 18);
+const TAB_SW = 30, TAB_PADL = 46, TAB_BARPAD = 14;
+const tabBarW = () => tabBars.map(b => b.notes.reduce((a,n) => a + n.d, 0) * TAB_SW + TAB_BARPAD * 2);
+function tabSVG(b0, b1){
+  const sw = TAB_SW, padL = TAB_PADL, top = 34, sp = 17, barPad = TAB_BARPAD, hasP = tabFlat.some(n => n.p);
+  if (b0 == null){ b0 = 0; b1 = tabBars.length; }
+  const barW = tabBarW();
+  const w = padL + barW.slice(b0, b1).reduce((a,b) => a + b, 0) + 8, h = top + sp*5 + (hasP ? 40 : 18);
   let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="แท็ป">`;
   s += `<text x="10" y="${top+sp*1.4}" class="tab-tag">T</text><text x="10" y="${top+sp*2.6}" class="tab-tag">A</text><text x="10" y="${top+sp*3.8}" class="tab-tag">B</text>`;
   for (let st=1; st<=6; st++) s += `<line x1="${padL-12}" y1="${top+(st-1)*sp}" x2="${w-8}" y2="${top+(st-1)*sp}" class="tab-ln"/><text x="${padL-20}" y="${top+(st-1)*sp+4}" class="tab-sn">${st}</text>`;
   let x = padL;
-  tabBars.forEach((b, bi) => {
+  tabBars.forEach((b, bi) => { if (bi < b0 || bi >= b1) return;
     s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top+sp*5}" class="tab-bar"/>`;
     const lab = b.chord ? b.chord + (b.label ? " · " + b.label : "") : "";
     if (lab) s += `<text x="${x+barPad}" y="${top-14}" class="tab-ch">${esc(lab)}</text>`;
@@ -2281,7 +2285,7 @@ function tabSVG(){
   });
   s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top+sp*5}" class="tab-bar"/>`;
   let bx = padL, lastBi = -1, acc = 0;
-  tabFlat.forEach((n, i) => {
+  tabFlat.forEach((n, i) => { if (n.bi < b0 || n.bi >= b1) return;
     if (n.bi !== lastBi){ if (lastBi >= 0) bx += barW[lastBi]; lastBi = n.bi; acc = 0; }
     const cx = bx + barPad + acc * sw + sw/2; acc += n.d;
     if (n.rest){ s += `<g class="tn" id="tn${i}"><rect x="${cx-9}" y="${top+sp*2.5-9}" width="18" height="18" rx="4" class="tn-rest"/><text x="${cx}" y="${top+sp*2.5+5}" text-anchor="middle" class="tn-r">พัก</text></g>`; return; }
@@ -2294,6 +2298,18 @@ function tabSVG(){
   });
   return s + `</svg>`;
 }
+/* wrap the tab into rows that fit the screen (23/12/2569) */
+function tabRowsHTML(){
+  const wrap = $("#tl-tab"), avail = Math.max(200, (wrap.clientWidth || 600) - 4), bw = tabBarW(), rows = [];
+  let start = 0, used = TAB_PADL + 8;
+  bw.forEach((w, bi) => { if (bi > start && used + w > avail){ rows.push([start, bi]); start = bi; used = TAB_PADL + 8; } used += w; });
+  if (bw.length) rows.push([start, bw.length]);
+  return rows.map(([a, b]) => `<div class="tab-row">${tabSVG(a, b)}</div>`).join("");
+}
+let tabRowsW = 0;
+function drawTabRows(){ const wrap = $("#tl-tab"); tabRowsW = wrap.clientWidth; wrap.innerHTML = tabRowsHTML(); tabMark.row = null; }
+function tabRowsRefit(){ clearTimeout(drawTabRows.t); drawTabRows.t = setTimeout(() => { const wrap = $("#tl-tab"); if (wrap && wrap.clientWidth && Math.abs(wrap.clientWidth - tabRowsW) > 8){ const cur = tabOn && tabOn[0] && tabOn[0].id; if (tabOn) tabOn.forEach(el => el && el.classList.remove("on")); tabOn = null; drawTabRows(); if (cur && /^tn\d+$/.test(cur)) tabMark(+cur.slice(2)); } }, 150); }
+try { new ResizeObserver(tabRowsRefit).observe($("#tl-tab")); } catch { window.addEventListener("resize", tabRowsRefit); }
 function tabBoard(bi){
   const notes = tabFlat.filter(n => n.bi === bi && !n.rest), maxF = Math.max(5, ...tabFlat.filter(n => !n.rest).map(n => n.f));
   const F = maxF <= 5 ? 5 : Math.min(15, maxF), nutX = 50, fw = F > 5 ? 40 : 56, top = 18, sp = 22, h = top + sp*5 + 30, w = nutX + F*fw + 14;
@@ -2326,9 +2342,9 @@ function tabMark(i){
   if (n.bi !== tabBar) tabShowBar(n.bi);
   const a = document.getElementById("tn" + i), b = n.rest ? null : document.getElementById("tfb" + n.s + "-" + n.f);
   tabOn = [a, b].concat((n.also || []).map(x => document.getElementById("tfb" + x.s + "-" + x.f))); tabOn.forEach(el => el && el.classList.add("on"));
-  const wrap = $("#tl-tab");
-  if (a && wrap.scrollWidth > wrap.clientWidth + 2){ const r = a.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-    if (r.left < wr.left + 40 || r.right > wr.right - 80) wrap.scrollTo({left: wrap.scrollLeft + r.left - wr.left - 60, behavior: reduceMotion ? "auto" : "smooth"}); }
+  const row = a && a.closest(".tab-row");
+  if (row && row !== tabMark.row){ tabMark.row = row; const r = row.getBoundingClientRect(), topSafe = 70;
+    if (r.top < topSafe || r.bottom > innerHeight - 10) window.scrollBy({top: r.top - topSafe - 10, behavior: reduceMotion ? "auto" : "smooth"}); }
 }
 function renderTab(){
   const l = curLesson(); buildTab();
@@ -2336,7 +2352,7 @@ function renderTab(){
   $("#tl-prog-row").hidden = !l.prog; $("#tl-prog-guide").hidden = !l.prog;
   if (l.prog){ $("#tl-prog").value = tabState.prog; $("#tl-pat").value = tabState.pat; }
   $("#tl-how").textContent = l.how;
-  $("#tl-tab").innerHTML = tabSVG(); $("#tl-tab").scrollLeft = 0;
+  drawTabRows();
   tabBar = -1; tabShowBar(0); tabOn = null;
 }
 $("#tl-pick").innerHTML = [...new Set(TAB_LESSONS.map(l => l.g))].map(g => `<optgroup label="${esc(g)}">${TAB_LESSONS.filter(l => l.g === g).map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join("")}</optgroup>`).join("");
