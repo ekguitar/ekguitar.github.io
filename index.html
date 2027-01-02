@@ -228,6 +228,17 @@ label.fld > select{width:100%}
 .tn text{font-family:var(--f-mono);font-size:14px;font-weight:600;fill:var(--ink)}
 .tn .tn-p{font-size:12px;fill:var(--muted);font-weight:500}
 .tn .tn-t{font-size:12px;fill:var(--accent,#b5651d);font-weight:700;font-style:italic}
+.tn .tn-slur{fill:none;stroke:var(--accent,#b5651d);stroke-width:1.4}
+#tl-legend{margin:0 0 8px}
+.vid-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px}
+.vid-row .clip-on{border-color:var(--accent,#2f6f4f);font-weight:600}
+.clip-modal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px}
+.clip-modal[hidden]{display:none}
+.clip-box{background:var(--card,#fff);border-radius:14px;padding:10px;width:min(100%,980px);display:flex;flex-direction:column;gap:8px}
+.clip-box video{width:100%;max-height:72vh;background:#000;border-radius:8px}
+.clip-box .on{outline:2px solid currentColor}
+.clip-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;background:#222;color:#fff;padding:10px 14px;border-radius:10px;max-width:90vw;font-size:.95em}
+.clip-toast[hidden]{display:none}
 .tn .tn-r{font-size:10px;fill:var(--muted)}
 .tn rect.tn-rest{fill:var(--sunk)}
 .tn.on rect{fill:var(--hot)}
@@ -373,7 +384,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   <header class="top">
     <div>
       <p class="small muted" id="today-date"></p>
-      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.134</span></h1>
+      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.139</span></h1>
     </div>
     <div class="top-right"><div class="sync" id="sync"><i></i><span>บันทึกในเครื่องนี้</span></div><div class="seg" role="group" aria-label="ขนาดตัวอักษร"><button id="fs-down" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fs-up" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button></div><button class="btn sm" id="theme-btn">🌙 โหมดมืด</button><button class="btn sm" id="fs-btn" hidden>⛶ เต็มจอ</button></div>
   </header>
@@ -553,6 +564,8 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
           <p><b>วิธีซ้อม:</b> ใช้ขั้นตอนเดียวกับหัวข้อ 3 · เริ่มคีย์ Em → Am → Bm · ลองเล่นคู่กับคีย์เมเจอร์ของมัน เช่น G Em C Am D G แล้วต่อด้วย Em D G C จะได้ยินชัดว่าคอร์ดชุดเดียวกัน ฟีลต่างกันอย่างไร · ลายเกาแบบ 3 (ขึ้นแล้วลง) ช้าๆ เข้ากับฟีลเศร้าของคีย์ไมเนอร์มาก</p>
         </details>
         <div class="row" style="gap:8px;align-items:center;margin:4px 0 6px"><span class="small muted">ขนาดแท็ป</span><div class="seg" id="tl-size" role="group" aria-label="ขนาดแท็ป"><button type="button" data-ts="L">ใหญ่</button><button type="button" data-ts="M">กลาง</button><button type="button" data-ts="S">เล็ก</button></div></div>
+        <p class="small tip" id="tl-legend" hidden>อ่านเครื่องหมาย: <b>h / p เหนือตัวเลข (มีเส้นโค้งคร่อม 2 โน้ต)</b> = มือซ้าย h ตอกนิ้ว · p ดึงนิ้ว · <b>/ \</b> = สไลด์ · <b>p i m a ใต้แท็ป</b> = นิ้วมือขวา (p = นิ้วโป้ง) · แบบเดียวกับแท็ปทั่วไปในเว็บและในคลิป</p>
+        <div class="vid-row" id="tl-vids" hidden></div>
         <div class="tab-wrap" id="tl-tab"></div>
         <div class="arp-row">
           <div class="lh-pair" id="tl-lh"></div>
@@ -783,7 +796,16 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
 
   </main>
   <div class="sheet-view" id="sheet-view" role="dialog" aria-label="ดูแผ่นเพลงเต็มจอ"><div class="sv-bar"><span class="sv-live" id="sv-live"></span><button class="btn sm" id="sv-stop" hidden>■ หยุด</button><button class="btn sm" id="sv-zoom">📄 ทั้งหน้า</button><button class="btn sm" id="sv-fs" hidden>⛶ เต็มจอ</button><button class="btn sm" id="sv-close">✕ ปิด</button></div><div class="sheet-pic" id="sv-pic"><img id="sv-img" alt="แผ่นเพลง"></div></div>
-  <footer>V.134 · ฉบับ 30/12/2569 (3) · ปุ่ม 📺 คลิปคุณเด่น EP3 ในข้อตอกนิ้ว และข้อตีคอร์ด Em C G D/F# · V.133 · ฉบับ 30/12/2569 (2) · แท็ป L2 จากคลิป DEN FINGER EP3 (อินโทรตอกนิ้วไล่ลง + ริฟโน้ตคู่ Em C G D/F#) · ข้อเช้าตอกนิ้วสลับ L1 / L2 วันเว้นวัน · เพลงใหม่ ทางเดิน Em C G D/F# สำหรับตีคอร์ด (หมวดเสริม) · เพิ่มคอร์ด D/F# · V.132 · ฉบับ 30/12/2569 · เฟส 1 สู่ฟิงเกอร์สไตล์เดี่ยว: ข้อเช้าใหม่ ✋ ตอกนิ้ว · ดึงนิ้ว · สไลด์ (แบบฝึก L1) แทนไล่เฉียง p i m a (ย้ายไปเสริม) · เสริมเพิ่ม 📺 DEN FINGER EP1 · V.131 · ฉบับ 29/12/2569 (2) · ชุดคอร์ดแยกกลุ่ม ⭐ หลัก 3 ชุด (C G Am Em · G Em Am D · Am F C G) / เสริม · ข้อตีแบบ 2 วนชุดหลักวันละชุด · V.130 · ฉบับ 29/12/2569 · วอร์มนิ้วข้อหลักเพิ่มโครมาติกสลับนิ้ว (ชี้ นาง กลาง ก้อย) 5 นาที · เช้า 50 นาที · V.129 · ฉบับ 28/12/2569 (2) · จัดตารางใหม่: ข้อหลักเช้า 45 + เย็น 45 (เกาวันละ 55 นาที + ข้อใหม่ ฮัมไปเกาไป) · ข้ออื่นย้ายไปหมวด เสริม ถ้าว่าง · จังหวะตีหลักเหลือ 2 แบบ · เพลงใกล้แก้ตามคลิป Guitar Guide · V.128 · เพิ่มเพลง ใกล้ – Scrubb อินโทรตีบอด (ห้อง 1–8) + ข้อเย็น 🎯 5 นาที · V.127 · ตารางเกาแยกเป็นข้อๆ: ทบทวนขั้น 1–2 + ⭐ ขั้นที่ฝึกอยู่ (ปุ่มผ่านขั้น) · เย็นเน้นเกา 45 นาที · ฉบับ 24/12/2569 (2) · จัดเมนูบทเรียนใหม่: สายเกาเรียงขั้น 1–6 ไว้บนสุด แยกบทเสริมและสเกลไว้ข้างล่าง · ฉบับ 24/12/2569 · ตารางซ้อมเน้นฟิงเกอร์สไตล์: เช้า บท 5 · 10 นาที + ตีจังหวะสลับวัน · เย็น เกาคำเชยๆ บท 6 · 10 นาที · ฉบับ 23/12/2569 (2) · ปุ่มขนาดแท็ป ใหญ่ / กลาง / เล็ก (ท่อนยาวเห็นครบในจอเดียว) · ฉบับ 23/12/2569 · แท็ปขึ้นบรรทัดใหม่ให้พอดีจอ ไม่ต้องเลื่อนซ้ายขวา + จอเลื่อนตามไฟวิ่ง · ฉบับ 21/12/2569 · บท 6 ลายเกาเพลง คำเชยๆ (การ์ดฝึกอ่านแท็ป) · ฉบับ 19/12/2569 · ปุ่มสำรอง / ย้ายข้อมูล + แอปฉบับแยกสำหรับ iPad / iPhone · ฉบับ 17/12/2569 (2) · เรียงตารางซ้อมใหม่: ไล่ไมเนอร์สลับวันกับทดสอบเปลี่ยนคอร์ด + แยก ลายเกา บท 1 / ฟิงเกอร์สไตล์ บท 5 · ฉบับ 17/12/2569 · บท 5 ฟิงเกอร์สไตล์พื้นฐาน: เบสสลับ / Pinch / Travis (การ์ดฝึกอ่านแท็ป) · ฉบับ 16/12/2569 · ดูแผ่นเพลง: ปุ่มสลับ ทั้งหน้า / เต็มกว้าง / ขยาย + ปุ่มเต็มจอ · ฉบับ 14/12/2569 · การ์ดไล่คอร์ดไมเนอร์ Am → Gm (แท็บคอร์ดทาบ) + คอร์ด Cm, Gm · ฉบับ 25/11/2569 (23) · ใส่ลิงก์คลิปครบทุกเพลงแล้ว (เพิ่ม 21 เพลง) · ฉบับ 25/11/2569 (2) · ใส่ลิงก์คลิป รักกินไม่ได้ · ฉบับ 25/11/2569 · เพิ่มเพลง รักกินไม่ได้ – STER + คอร์ด F#m, F# · ฉบับ 20/11/2569 · ปักหมุดท่อนบนแผ่นเพลง (จุดส้มวิ่งตามตอนเล่นตามเพลง) + ปุ่ม −1/+1 BPM · ฉบับ 19/11/2569 (12) · ช่องค้นหาเพลง · หนังสือเล่มเก่า – คิงส์ ชนาวิทย์ · แก้รูปแผ่นเพลงหายตอนอัปหลายรูป + ดึงรูปที่ค้างกลับมา · เพิ่ม ใจร้าย + พิพิธภัณฑ์ (ILLSLICK) · บันทึกได้แม้บางรูปยังไม่เลือกเพลง · อัปแผ่นเพลงหลายเพลงพร้อมกัน + รายชื่อเพลงที่ยังไม่มีแผ่นเพลง · เพิ่ม ทางผ่าน – Big Ass · ทางผ่าน – PURE คงเดิม · ตั้งชื่อเพลง เกินคำว่ารัก – Clash · รักแท้ – Labanoon · เพิ่ม 5 เพลง Big Ass · ทิ้งไว้ในใจ (แกะใหม่) · ช่องใส่รูปแผ่นเพลง · ไล่เฉียงจบรอบหยุดเอง · แนวนอนครบสาย 6 หยุดเอง · สลับนิ้วเดินแบบแนวตั้ง · เพิ่มเพลง ซ่อนกลิ่น · เพลงที่เธอไม่ฟัง · ไม่เป็นรอง · หนังสือเล่มเก่า · นอกจากชื่อฉัน (คลิป) · ทำได้เพียง · ห้องนอน · ทางผ่าน · ข้างกัน · ดาวหางฮัลเลย์ · ดวงดาวแห่งรัก · คู่ชีวิต · ใจเหลือเหลือ · เธอไม่เคยเป็นแฟนเก่า (แกะใหม่) · ปุ่มคลิปสีแดง · แนวตั้งเลื่อนทีละเฟรต · ฝึกอ่านแท็ป + วิธีอ่าน · ตารางเช้า 60 + เย็น 30 · ฝึก F + Bm รอบเดียว</footer>
+  <div id="clip-modal" class="clip-modal" hidden role="dialog" aria-label="คลิปตัวอย่าง">
+    <div class="clip-box">
+      <div class="spread"><b id="clip-title"></b><button class="btn sm" id="clip-close">ปิด ✕</button></div>
+      <video id="clip-vid" controls playsinline preload="auto"></video>
+      <div class="row" style="gap:6px;align-items:center"><span class="small muted">ความเร็ว</span><button class="btn sm ghost" data-rate="0.5">0.5×</button><button class="btn sm ghost" data-rate="0.75">0.75×</button><button class="btn sm ghost on" data-rate="1">1×</button></div>
+    </div>
+  </div>
+  <div id="clip-toast" class="clip-toast" hidden role="status"></div>
+  <input type="file" id="clip-file" accept="video/mp4,video/*" multiple hidden>
+  <footer>V.139 · ฉบับ 2/1/2570 (5) · คลิปตัวอย่างครู Vittada เก็บในเครื่อง: กด 📥 นำเข้าคลิปลงเครื่อง ครั้งเดียวต่อเครื่อง แล้วปุ่ม ▶ เล่นท่อนที่สอนทันทีในแอป ไม่ต้องใช้ Facebook ไม่ต้องมีเน็ต มีปรับช้า 0.5× 0.75× · แพทเทิร์นเกา Unit 4 ตอนเช้า · ตีด้วยนิ้ว สลับวัน ตีแบบ 2 / ลง ขึ้น ตบ ขึ้น · BPM จำแยกทีละบท · หน้าตีคอร์ดเล่นตรงชื่อแพทเทิร์น</footer>
 </div>
 
 <script>
@@ -858,6 +880,8 @@ const CHORD_ORDER = Object.keys(CHORDS);
 const PATTERNS = [
   {id:"p2",  kind:"full", name:"แบบ 1 · ลง ขึ้นลงขึ้นลง ขึ้นลงขึ้นลง", p:"D..UDUD..UDUD..."},
   {id:"p1",  kind:"full", core:true, name:"แบบ 2 · ลง ลง ขึ้น ขึ้น ลง ลง", p:"D...D..U.UD.D..."},
+  {id:"p0x", kind:"full", core:true, name:"ลง ขึ้น ตบ ขึ้น · แกว่งมือเท่าๆ + ตบสาย 2 กับ 4", p:"D.U.X.U.D.U.X.U."},
+  {id:"p1x", kind:"full", core:true, name:"แบบ 2 + ตบสาย · ลง ตบ ขึ้น ขึ้น ลง ตบ", p:"D...X..U.UD.X..."},
   {id:"f8",  kind:"full", name:"นิยม · ลง ขึ้น ลง ขึ้น ลง ขึ้น ลง ขึ้น", p:"D.U.D.U.D.U.D.U."},
   {id:"f1",  kind:"full", name:"นิยม · ลง · ลง ขึ้น · ขึ้น ลง ขึ้น", p:"D...D.U...U.D.U."},
   {id:"f3",  kind:"full", name:"นิยม · ลง · ลง ขึ้น · ลง ขึ้น (เพลงช้า)", p:"D...D.U.....D.U."},
@@ -881,8 +905,10 @@ const PATTERNS = [
 const PAT = id => PATTERNS.find(p=>p.id===id) || PATTERNS[0];
 const fillStore = () => store.bpm.fill !== 0;
 /* the visible checkbox is the truth: the viewer may restore its state without firing change */
-const fillOn = () => { const c = document.getElementById("pl-fill"); return c ? c.checked : fillStore(); };
-const patStr = pat => fillOn() && !pat.fixed ? pat.p.slice(0,14) + "DU" : pat.p;
+/* rhythm drill page has its own fill switch, off by default, so a drill plays exactly as its name says (2/1/2570) */
+const rfillStore = () => store.bpm.rfill === 1;
+const fillOn = rh => { const c = document.getElementById(rh ? "rh-fill" : "pl-fill"); return c ? c.checked : (rh ? rfillStore() : fillStore()); };
+const patStr = (pat, rh) => fillOn(rh) && !pat.fixed ? pat.p.slice(0,14) + "DU" : pat.p;
 const COUNTS = ["1","e","+","a","2","e","+","a","3","e","+","a","4","e","+","a"];
 const SETS = [
   {id:"s1", core:true, c:["C","G","Am","Em"]},
@@ -1138,22 +1164,32 @@ const DAYN = () => Math.round(new Date(todayKey() + "T00:00:00").getTime() / 864
 const SONG_F = ["thidoem","khambang","fak","thoeyang","makmai","kontai","khonlong","thangba"];
 const SONG_BM = ["kamlang","daohang","wankerd","avenue","phlengthi","phit","maiwai","drfuu","khongkhwan","nangsue","thangphan","ting","singkhong","khuchiwit","fanfan","taitang","wanyen","sathani","maipenrong","daitae","duangdao","jailuea","khonmai","hetphon","koetma","phiphit","jairai","rakkin"];
 const songShort = id => { const x = BUILTIN_SONGS.find(s => s.id === id); return x ? x.name.split(" – ")[0] : id; };
+/* DEN FINGER EP3 timestamp links (2/1/2570) — open YouTube at the moment each topic is taught */
+const EP3V = "https://youtu.be/n8_NTR9bX_o";
+const EP3_VIDS = {
+  h:   {l:"ตอกนิ้ว h · 0:30", url:EP3V + "?t=30"},
+  p:   {l:"ดึงนิ้ว p · 2:15", url:EP3V + "?t=135"},
+  hp:  {l:"ตอก+ดึง 2→3→2 · 3:45", url:EP3V + "?t=225"},
+  riff:{l:"ริฟ Em C G D/F# · 4:45", url:EP3V + "?t=285"},
+  full:{l:"เล่นเต็ม · 7:45", url:EP3V + "?t=465"}
+};
 const ROUTINE = [
   {s:"เช้า", g:"วอร์มนิ้ว", id:"chromH", name:"โครมาติกแนวนอน", min:5, sub:"สาย 1→6 ไล่ถึงเฟรต 12", bpm:70, go:{tab:"fingers", ex:"chromH"}},
   {s:"เช้า", g:"วอร์มนิ้ว", id:"perm", name:"โครมาติกสลับนิ้ว · ชี้ นาง กลาง ก้อย", min:5, sub:"แยกประสาทนิ้วนางกับนิ้วก้อย · สาย 1→6→1 เลื่อนนิ้วชี้ทีละเฟรตถึงเฟรต 9", bpm:70, go:{tab:"fingers", ex:"perm"}},
-  {s:"เช้า", g:"วอร์มนิ้ว", id:"legato", min:5, bpm:60, video:"https://youtu.be/n8_NTR9bX_o", vlabel:"📺 คลิปคุณเด่น EP3 (ตอก/ดึงนิ้ว)",
+  {s:"เช้า", g:"วอร์มนิ้ว", id:"legato", min:5, bpm:60,
+    get videos(){ const v = EP3_VIDS; return DAYN() % 2 ? [v.h, v.p, v.hp, v.riff, v.full] : [v.h, v.p, v.hp]; },
     get name(){ return DAYN() % 2 ? "✋ ตอกนิ้ว · L2 อินโทร + ริฟ DEN FINGER EP3" : "✋ ตอกนิ้ว · ดึงนิ้ว · สไลด์ (L1)"; },
     get go(){ return {tab:"fingers", tabl:true, lesson: DAYN() % 2 ? "leg2" : "leg1"}; }, sub:"ลูกเล่นมือซ้ายสำหรับฟิงเกอร์สไตล์ · h = ตอก · p = ดึง · / \\ = สไลด์ · เสียงที่สองต้องดังพอๆ กับเสียงแรก"},
   {s:"เช้า", g:"คอร์ดทาบ", id:"fbm", name:"ฝึกคอร์ด F กับ Bm", min:10, sub:"ทาบเต็มทั้ง F และ Bm · ดีดทีละสาย · ยก-วาง · สลับ F↔Bm", bpm:60, go:{tab:"chords", fb:true}},
-  {s:"เช้า", g:"ตีคอร์ด (ไม่ให้ลืมมือ)", id:"r1", min:5, bpm:60, name:"ตีแบบ 2 · ลง ลง ขึ้น ขึ้น ลง ลง",
-    get sub(){ return ["ชุด C G Am Em", "ชุด G Em Am D", "ชุด Am F C G"][DAYN() % 3] + " · จังหวะหลักที่ใช้เกือบทุกเพลง · วนชุดคอร์ดหลัก 3 ชุด วันละชุด"; },
-    get go(){ return {tab:"rhythm", pat:"p1", set: ["s1", "s2", "f2"][DAYN() % 3]}; }},
-  {s:"เช้า", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"fsRev1", min:2, bpm:60,
-    get name(){ return "ทบทวน · " + lessonName(fsSeqAt(-2)); }, sub:"เล่น 1–2 รอบ ให้มือจำพื้นฐาน",
-    get go(){ return {tab:"fingers", tabl:true, lesson:fsSeqAt(-2)}; }},
-  {s:"เช้า", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"fsRev2", min:3, bpm:60,
-    get name(){ return "ทบทวน · " + lessonName(fsSeqAt(-1)); }, sub:"เล่น 2–3 รอบ",
-    get go(){ return {tab:"fingers", tabl:true, lesson:fsSeqAt(-1)}; }},
+  {s:"เช้า", g:"ตีคอร์ด (ไม่ให้ลืมมือ)", id:"r1", min:5, bpm:60, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)",
+    get videos(){ return [VTV("u3strum", "แกว่งมือตีด้วยนิ้ว", "6:35", "vt-r1-1-swing.mp4"), VTV("u3strum", "ครูตีให้ดู ไม่ใช้ปิ๊ก", "7:55", "vt-r1-2-strum.mp4")].concat(DAYN() % 2 ? [VTV("u3strum", "อธิบาย ลง ขึ้น ตบ ขึ้น", "9:00", "vt-r1-3-dudu-explain.mp4"), VTV("u3strum", "ครูเล่นให้ดู", "10:35", "vt-r1-4-dudu-play.mp4"), VTV("u3slap", "วิธีตบสาย", "7:50 (อีกคลิป)", "vt-r1-5-slap.mp4")] : []).filter(Boolean); },
+    get name(){ return DAYN() % 2 ? "ลง ขึ้น ตบ ขึ้น · แกว่งมือ + ตบสายจังหวะ 2 กับ 4" : "ตีแบบ 2 · ลง ลง ขึ้น ขึ้น ลง ลง"; },
+    get sub(){ return ["ชุด C G Am Em", "ชุด G Em Am D", "ชุด Am F C G"][DAYN() % 3] + " · ✋ ตีด้วยนิ้ว ไม่ใช้ปิ๊ก: ลง = หลังเล็บนิ้วชี้ · ขึ้น = เนื้อปลายนิ้วชี้ · ข้อมือหลวมๆ เหมือนสะบัดน้ำ" + (DAYN() % 2 ? " · มือแกว่ง ลง ขึ้น ลง ขึ้น ไม่หยุด · ✕ = ตบสาย: ฝ่ามือขวาตบลงบนสายทุกเส้นให้เสียงตาย 'ชั๊ก' ตรงจังหวะ 2 กับ 4 · ตามแบบฝึกหัด 9 Unit 3 · คล่องแล้ว (ราว 2 สัปดาห์) ค่อยขยับไปแบบ 2 + ตบ" : " · จังหวะหลักที่ใช้เกือบทุกเพลง · วนชุดคอร์ดหลัก 3 ชุด วันละชุด · พรุ่งนี้เป็นแบบมีตบสาย"); },
+    get go(){ return {tab:"rhythm", pat: DAYN() % 2 ? "p0x" : "p1", set: ["s1", "s2", "f2"][DAYN() % 3]}; }},
+  {s:"เช้า", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"u4", min:5, bpm:50, pass:true, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)",
+    get videos(){ return u4Vids(U4_SEQ[u4Stage()]); },
+    get name(){ return "🎼 แพทเทิร์นเกา Unit 4 · " + lessonName(U4_SEQ[u4Stage()]); }, sub:"จากคอร์ส Vittada Basic Unit 4 · แพทเทิร์นเกาประกอบร้อง 4 แบบหลัก · เริ่ม 50 BPM ครบ 3 รอบไม่ผิดค่อย +5 · ถึง 70 สบายแล้วกด ✓ ผ่าน ไปแบบถัดไป",
+    get go(){ return {tab:"fingers", tabl:true, lesson:U4_SEQ[u4Stage()]}; }},
   {s:"เช้า", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"fsNow", min:15, bpm:50, pass:true,
     get name(){ return "⭐ " + lessonName(fsSeqAt(0)); }, sub:"ขั้นที่ฝึกอยู่ · เริ่ม 50 BPM ครบ 3 รอบไม่ผิดค่อย +5 · ถึง 70 สบายแล้วกด ✓ ผ่านขั้นนี้แล้ว",
     get go(){ return {tab:"fingers", tabl:true, lesson:fsSeqAt(0)}; }},
@@ -1173,7 +1209,7 @@ const ROUTINE = [
       return d === 0 ? "ตีคอร์ดร้อง · เส้นบางๆ" : d === 2 ? "ตีคอร์ดร้อง · เลือดกรุ๊ปบี" : (d === 1 ? "ตีคอร์ดร้อง · มี F · " : "ตีคอร์ดร้อง · มี Bm · ") + songShort(x); },
     sub:"เล่นจบ 1 รอบ · แบบ 2 + ครึ่งห้องแบบ 3 · สลับเพลงทุกวัน (เส้นบางๆ → เพลงมี F → เลือดกรุ๊ปบี → เพลงมี Bm)",
     get go(){ const d = DAYN() % 4, a = d === 1 ? SONG_F : SONG_BM; return {tab:"songs", song: d === 0 ? "sen" : d === 2 ? "blood" : a[Math.floor(DAYN() / 4) % a.length]}; }},
-  {s:"เสริม", g:"ถ้าว่าง · ไม่บังคับ ไม่นับเวลา", id:"ep3E", min:0, bpm:70, video:"https://youtu.be/n8_NTR9bX_o", vlabel:"📺 คลิปคุณเด่น EP3", name:"🎸 ตีคอร์ด Em C G D/F# (EP3)",
+  {s:"เสริม", g:"ถ้าว่าง · ไม่บังคับ ไม่นับเวลา", id:"ep3E", min:0, bpm:70, get videos(){ return [EP3_VIDS.riff, EP3_VIDS.full]; }, name:"🎸 ตีคอร์ด Em C G D/F# (EP3)",
     sub:"แบบ 2 + ลงขึ้นท้ายห้อง · ฝึกเปลี่ยน G → D/F# ให้เบสเดินลง", go:{tab:"songs", song:"ep3"}},
   {s:"เสริม", g:"ถ้าว่าง · ไม่บังคับ ไม่นับเวลา", id:"klaiE", min:0, bpm:60, name:"🎯 ใกล้ – Scrubb · อินโทรตีบอด",
     sub:"ตามคลิป Guitar Guide · เริ่ม 60 BPM ทีละ 2 ห้อง", go:{tab:"songs", song:"klai", bpm:60}},
@@ -1200,6 +1236,57 @@ const PLAN_MIN = ROUTINE.reduce((a,r)=>a+r.min,0);
 const FS_SEQ = ["pick1","fs1","fs2","fs3","fs4"];
 function fsStage(){ try { const v = tabState.stage; return Number.isInteger(v) ? Math.min(Math.max(v, 0), FS_SEQ.length - 1) : 2; } catch(e){ return 2; } }
 const fsSeqAt = d => FS_SEQ[Math.max(0, Math.min(FS_SEQ.length - 1, fsStage() + d))];
+/* Vittada Basic Unit 4 · 4 core accompaniment patterns (2/1/2570) */
+/* links to พี่เอก's paid Vittada Class FB group posts (members only) · minute = where the teacher starts */
+const VT = {ep1:"https://www.facebook.com/share/v/1ABxbcPrJ4/", ep2:"https://www.facebook.com/100002955184001/videos/548021927495065/", ep3:"https://www.facebook.com/100002955184001/videos/772296711194771/", ep4:"https://www.facebook.com/100002955184001/videos/1519950181746797/", u3slap:"https://www.facebook.com/100002955184001/videos/213167121337835/", u3strum:"https://www.facebook.com/100002955184001/videos/1462218201272076/"};
+const VTV = (k, l, m, clip) => (VT[k] || clip) ? {l, m, url:VT[k] || "", clip} : null;
+const U4_VIDS = {
+  u4a: () => [VTV("ep1","วางมือ","0:15","vt-u4a-1-hand.mp4"), VTV("ep1","อธิบาย p i m a","1:15","vt-u4a-2-explain.mp4"), VTV("ep1","ครูเล่นให้ดู","7:30","vt-u4a-3-play.mp4")],
+  u4b: () => [VTV("ep2","อธิบาย","0:20","vt-u4b-1-explain.mp4"), VTV("ep2","ครูเล่นให้ดู","2:55","vt-u4b-2-play.mp4")],
+  u4c: () => [VTV("ep3","อธิบาย","0:10","vt-u4c-1-explain.mp4"), VTV("ep3","ครูเล่นให้ดู","1:20","vt-u4c-2-play.mp4")],
+  u4d: () => [VTV("ep4","อธิบาย","0:15","vt-u4d-1-explain.mp4"), VTV("ep4","ครูเล่นให้ดู","1:15","vt-u4d-2-play.mp4")]
+};
+const u4Vids = id => (U4_VIDS[id] ? U4_VIDS[id]() : []).filter(Boolean);
+/* course clips kept only on this device (2/1/2570): พี่เอก imports short cut clips (vt-*.mp4) once per device;
+   they live in IndexedDB, never on the web, and play in-app at the exact moment · falls back to the FB link */
+const CLIPDB = { db:null,
+  open(){ return this.db || (this.db = new Promise((res, rej) => { const r = indexedDB.open("guitar-room-clips", 1); r.onupgradeneeded = () => r.result.createObjectStore("clips"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); },
+  async run(mode, fn){ const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction("clips", mode), q = fn(t.objectStore("clips")); t.oncomplete = () => res(q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); }
+};
+let clipNames = new Set();
+const hasClip = v => !!(v && v.clip && clipNames.has(v.clip));
+const vidLabel = v => hasClip(v) ? "▶ " + v.l : v.l + (v.m ? " · นาที " + v.m : "");
+const clipImportBtn = vs => (vs || []).some(v => v && v.clip && !hasClip(v)) ? `<button class="btn sm ghost" data-clipimport="1">📥 นำเข้าคลิปลงเครื่อง (ดูทันทีไม่ต้องเลื่อนหา)</button>` : "";
+async function clipsLoad(){ try { clipNames = new Set(await CLIPDB.run("readonly", st => st.getAllKeys())); } catch(e){ clipNames = new Set(); } try { renderToday(); } catch(e){} try { renderTab(); } catch(e){} }
+async function clipsImport(files){
+  let n = 0, skip = 0;
+  for (const f of files){
+    const name = String(f.name || "").normalize("NFC").toLowerCase();
+    if (!/^vt-[a-z0-9-]+\.mp4$/.test(name)){ skip++; continue; }
+    const blob = new Blob([await f.arrayBuffer()], {type:"video/mp4"});
+    await CLIPDB.run("readwrite", st => st.put(blob, name)); n++;
+  }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
+  await clipsLoad();
+  alertBox(n ? `นำเข้าคลิปแล้ว ${n} ไฟล์ ✅ กดปุ่ม ▶ ในข้อซ้อมได้เลย` + (skip ? ` (ข้ามไฟล์อื่น ${skip} ไฟล์)` : "") : "ไม่พบไฟล์คลิป vt-…mp4 · เลือกไฟล์จากโฟลเดอร์คลิปที่ครูส่งให้");
+}
+let clipUrl = "";
+async function openVid(v){
+  if (hasClip(v)){
+    try {
+      const blob = await CLIPDB.run("readonly", st => st.get(v.clip));
+      if (blob){ if (clipUrl) URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(blob);
+        const m = $("#clip-modal"), el = $("#clip-vid"); $("#clip-title").textContent = v.l; el.src = clipUrl; el.playbackRate = 1;
+        $$("#clip-modal [data-rate]").forEach(b => b.classList.toggle("on", b.dataset.rate === "1"));
+        m.hidden = false; el.play().catch(() => {}); return; }
+    } catch(e){}
+  }
+  if (v.url) goTask({go:{url:v.url}});
+  else alertBox("คลิปนี้ยังไม่ได้นำเข้าในเครื่องนี้ · กด 📥 นำเข้าคลิปลงเครื่อง");
+}
+function alertBox(msg){ const t = $("#clip-toast"); t.textContent = msg; t.hidden = false; clearTimeout(alertBox.t); alertBox.t = setTimeout(() => { t.hidden = true; }, 5000); }
+const U4_SEQ = ["u4a","u4b","u4c","u4d"];
+function u4Stage(){ try { const v = tabState.u4; return Number.isInteger(v) ? Math.min(Math.max(v, 0), U4_SEQ.length - 1) : 0; } catch(e){ return 0; } }
 function lessonName(id){ try { const l = TAB_LESSONS.find(x => x.id === id); return l ? l.name : id; } catch(e){ return id; } }
 function trackName(tr, def){ try { const id = tabState["last" + tr] || def, l = TAB_LESSONS.find(x => x.id === id); return l ? (l.short || l.name).split(" · ")[0] : ""; } catch(e){ return ""; } }
 
@@ -1376,12 +1463,12 @@ function stopLoop(){
   if (!practiceTimer) keepAwake(false);
 }
 function bindBpm(rangeSel, valSel, stepAttr, key, def){
-  const r = $(rangeSel), v = $(valSel);
-  const set = x => { x = Math.max(+r.min, Math.min(+r.max, Math.round(x))); r.value = x; v.textContent = x; saveBpm(key, x); };
-  r.value = getBpm(key, def); v.textContent = r.value;
+  const r = $(rangeSel), v = $(valSel), K = () => typeof key === "function" ? key() : key, D = () => typeof def === "function" ? def() : def;
+  const set = x => { x = Math.max(+r.min, Math.min(+r.max, Math.round(x))); r.value = x; v.textContent = x; saveBpm(K(), x); };
+  r.value = getBpm(K(), D()); v.textContent = r.value;
   r.addEventListener("input", () => set(+r.value));
   if (stepAttr) $$("["+stepAttr+"]").forEach(b => b.addEventListener("click", () => set(+r.value + +b.getAttribute(stepAttr))));
-  return { get: () => +r.value, set, refresh: () => { r.value = getBpm(key, def); v.textContent = r.value; } };
+  return { get: () => +r.value, set, refresh: () => { r.value = getBpm(K(), D()); v.textContent = r.value; } };
 }
 
 /* ---------- chord diagram ---------- */
@@ -1463,8 +1550,9 @@ function renderToday(){
         ${running ? `<span class="clock" id="clock-${r.id}">${mmss((practiceTimer.end-Date.now())/1000)}</span><button class="btn sm" data-act="stop">หยุด</button>`
                   : ""}
         <button class="btn sm ghost" data-act="go">ไปซ้อม →</button>
-        ${r.video ? `<button class="btn sm ghost" data-act="vid">${esc(r.vlabel || "📺 ดูคลิปสอน")}</button>` : ""}
-        ${r.pass && fsStage() < FS_SEQ.length - 1 ? `<button class="btn sm" data-act="pass">${passArm === r.id ? "แตะอีกครั้งเพื่อยืนยัน" : "✓ ผ่านขั้นนี้แล้ว"}</button>` : ""}
+        ${(r.videos || []).length ? `<div class="vid-row"><span class="small muted">📺 ${esc(r.vidBy || "คลิปคุณเด่น")}:</span> ${r.videos.map((v, k) => `<button class="btn sm ghost${hasClip(v) ? " clip-on" : ""}" data-act="vid" data-k="${k}">${esc(vidLabel(v))}</button>`).join("")}${clipImportBtn(r.videos)}</div>` : ""}
+        ${r.pass && (r.id === "u4" ? u4Stage() < U4_SEQ.length - 1 : fsStage() < FS_SEQ.length - 1) ? `<button class="btn sm" data-act="pass">${passArm === r.id ? "แตะอีกครั้งเพื่อยืนยัน" : "✓ ผ่านขั้นนี้แล้ว"}</button>` : ""}
+        ${r.id === "u4" && u4Stage() > 0 ? `<button class="btn sm ghost" data-act="back" title="ถอยกลับแบบก่อน">↩ ถอยขั้น</button>` : ""}
         ${r.pass && r.id === "fsNow" && fsStage() > 2 ? `<button class="btn sm ghost" data-act="back" title="ถอยกลับขั้นก่อน">↩ ถอยขั้น</button>` : ""}
       </div></div>`;
   }).join("") + `<div class="task songlib"><span class="lib-ic" aria-hidden="true">♫</span>
@@ -1541,10 +1629,10 @@ $("#tasks").addEventListener("click", e => {
   else if (act === "timer"){ audio(); startTimer(id); }
   else if (act === "stop") stopTimer();
   else if (act === "go") goTask(ROUTINE.find(x=>x.id===id));
-  else if (act === "vid"){ const r = ROUTINE.find(x=>x.id===id); if (r && r.video) goTask({go:{url:r.video}}); }
+  else if (act === "vid"){ const r = ROUTINE.find(x=>x.id===id), v = r && (r.videos || [])[+b.dataset.k]; if (v) openVid(v); }
   else if (act === "pass"){ if (passArm !== id){ passArm = id; clearTimeout(passArm.t); renderToday(); setTimeout(() => { if (passArm === id){ passArm = null; renderToday(); } }, 4000); return; }
-    passArm = null; tabState.stage = fsStage() + 1; tabState.lesson = FS_SEQ[tabState.stage]; saveTab(); renderTab(); renderToday(); chime(); }
-  else if (act === "back"){ tabState.stage = Math.max(2, fsStage() - 1); tabState.lesson = FS_SEQ[tabState.stage]; saveTab(); renderTab(); renderToday(); }
+    passArm = null; if (id === "u4"){ tabState.u4 = u4Stage() + 1; tabState.lesson = U4_SEQ[tabState.u4]; } else { tabState.stage = fsStage() + 1; tabState.lesson = FS_SEQ[tabState.stage]; } saveTab(); renderTab(); renderToday(); chime(); }
+  else if (act === "back"){ if (id === "u4"){ tabState.u4 = Math.max(0, u4Stage() - 1); tabState.lesson = U4_SEQ[tabState.u4]; } else { tabState.stage = Math.max(2, fsStage() - 1); tabState.lesson = FS_SEQ[tabState.stage]; } saveTab(); renderTab(); renderToday(); }
   else if (act === "metro"){ if (metroId === id) stopLoop(); else startMetro(id); }
   else if (act === "bpm"){ const r = ROUTINE.find(x=>x.id===id), v = Math.max(40, Math.min(180, taskBpm(r) + +b.dataset.d));
     saveBpm("task_" + id, v); const el = document.getElementById("tbpm-" + id); if (el) el.textContent = v; }
@@ -2018,7 +2106,7 @@ fillChordSelect($("#rh-one"), "G");
 const rhBpm = bindBpm("#rh-bpm", "#rh-bpm-v", "data-rhbpm", "rhythm", 60);
 const rhSet = () => { const s = SETS.find(x=>x.id===$("#rh-set").value) || SETS[0]; return s.c || [$("#rh-one").value || "G"]; };
 function slotsHTML(pat, pre = "slot"){
-  return patStr(pat).split("").map((x,i)=>`<div class="slot ${i%4===0?"beat":""} ${x==="."?"rest":""} ${pat.half===i?"chg":""}" id="${pre}${i}"><span class="ar ${x==="D"?"d":x==="U"?"u":x==="X"?"x":""}">${x==="D"?"↓":x==="U"?"↑":x==="X"?"✕":"·"}</span><span class="cnt">${COUNTS[i]}</span></div>`).join("");
+  return patStr(pat, pre === "slot").split("").map((x,i)=>`<div class="slot ${i%4===0?"beat":""} ${x==="."?"rest":""} ${pat.half===i?"chg":""}" id="${pre}${i}"><span class="ar ${x==="D"?"d":x==="U"?"u":x==="X"?"x":""}">${x==="D"?"↓":x==="U"?"↑":x==="X"?"✕":"·"}</span><span class="cnt">${COUNTS[i]}</span></div>`).join("");
 }
 function rhChordAt(bar, slot){
   const set = rhSet(), pat = PAT($("#rh-pattern").value);
@@ -2066,17 +2154,17 @@ function fillPatSelect(sel, list){ const v = sel.value, opt = p => `<option valu
       : `<optgroup label="เสริม (ถ้าว่าง)">${fu.concat(ha).map(opt).join("")}</optgroup>`);
   if (v) sel.value = v; }
 function syncFill(fromStore){
-  if (fromStore !== false) $("#rh-fill").checked = $("#pl-fill").checked = fillStore();
+  if (fromStore !== false){ $("#rh-fill").checked = rfillStore(); $("#pl-fill").checked = fillStore(); }
   fillPatSelect($("#rh-pattern"), PATTERNS);
   fillPatSelect($("#pl-full"), PATTERNS.filter(p=>p.kind==="full"));
   fillPatSelect($("#pl-half"), PATTERNS.filter(p=>p.kind==="half"));
   if (!loop) $("#pl-slots").innerHTML = slotsHTML(PAT($("#pl-full").value), "pls");
 }
-["#rh-fill","#pl-fill"].forEach(s => $(s).addEventListener("change", e => { const v = e.target.checked; $("#rh-fill").checked = $("#pl-fill").checked = v; store.bpm.fill = v ? 1 : 0; syncFill(false); renderRhythm(); persist(); }));
+$("#rh-fill").addEventListener("change", e => { store.bpm.rfill = e.target.checked ? 1 : 0; if (!loop) renderRhythm(); persist(); });
+$("#pl-fill").addEventListener("change", e => { store.bpm.fill = e.target.checked ? 1 : 0; syncFill(false); persist(); });
 function adoptFill(src){
-  const v = (src || $("#pl-fill")).checked;
-  $("#rh-fill").checked = $("#pl-fill").checked = v;
-  if (fillStore() !== v){ store.bpm.fill = v ? 1 : 0; persist(); }
+  const c = src || $("#pl-fill"), rh = c.id === "rh-fill", v = c.checked;
+  if ((rh ? rfillStore() : fillStore()) !== v){ store.bpm[rh ? "rfill" : "fill"] = v ? 1 : 0; persist(); }
   syncFill(false); if (!loop) renderRhythm();
 }
 $("#rh-play").addEventListener("click", () => {
@@ -2087,7 +2175,7 @@ function runRhythm(){
   try { adoptFill($("#rh-fill")); } catch (err) { showErr(err); }
   let last = null;
   startLoop(() => 60 / rhBpm.get() / 4,
-    (step, t) => { const slot = step % 16, bar = Math.floor(step/16), x = patStr(PAT($("#rh-pattern").value))[slot];
+    (step, t) => { const slot = step % 16, bar = Math.floor(step/16), x = patStr(PAT($("#rh-pattern").value), true)[slot];
       if (slot % 4 === 0 && $("#rh-click").checked) click(t, slot === 0);
       if (x !== "." && $("#rh-strum").checked) strum(rhChordAt(bar, slot), t, x, 0.3, PAT($("#rh-pattern").value).short ? 0.12 : 1.4); },
     step => { const slot = step % 16; if (last) last.classList.remove("on"); last = document.getElementById("slot" + slot); if (last) last.classList.add("on"); rhShowNow(Math.floor(step/16), slot); },
@@ -2342,8 +2430,27 @@ const EP3_BARS = [
   {chord:"G", label:"ริฟโน้ตคู่", notes:Array.from({length:8}, () => DY(6,3,5,5))},
   {chord:"D/F#", label:"ริฟโน้ตคู่", notes:Array.from({length:8}, () => DY(6,2,5,5))}
 ];
-TAB_LESSONS.push({id:"leg2", g:"ลูกเล่นมือซ้าย", name:"L2 DEN FINGER EP3 · ตอกนิ้วไล่ลง + ริฟ Em C G D/F#", how:"ตามคลิป DEN FINGER EP3 (youtu.be/n8_NTR9bX_o) · อินโทร: สาย 1 ตอกนิ้ว 7→8 · 5→7 · 3→5 · 2→3 แล้วดึงกลับ 2 ต่อด้วยสาย 2 เฟรต 3 · 3 · 0 · จังหวะห้องที่ 2 เป็นค่าประมาณ ฟังจากคลิปประกอบ · ริฟ: โป้งดีดโน้ตคู่ลงทีละ 8 ครั้งต่อห้อง · Em = สาย 6 ปล่อย + สาย 5 เฟรต 2 · C = สาย 5 เฟรต 3 + สาย 4 เฟรต 5 · G = สาย 6 เฟรต 3 + สาย 5 เฟรต 5 · D/F# = สาย 6 เฟรต 2 + สาย 5 เฟรต 5 · ใช้นิ้วชี้กับนิ้วนาง ย้ายทั้งท่าไปพร้อมกัน · อยากตีคอร์ดเต็มทางเดินนี้ ไปหน้าเพลง เลือก \"ทางเดิน Em C G D/F#\"", bars:() => EP3_BARS});
-TAB_LESSONS.push({id:"leg1", g:"ลูกเล่นมือซ้าย", name:"L1 ตอกนิ้ว · ดึงนิ้ว · สไลด์", how:"h = ตอกนิ้ว: ดีดโน้ตแรก แล้วตอกนิ้วลงเฟรตถัดไปแรงๆ ไม่ต้องดีดซ้ำ · p = ดึงนิ้ว: นิ้วที่กดอยู่ดึงเกี่ยวสายลงนิดหนึ่งตอนยกออก ให้เสียงโน้ตล่างดังขึ้นเอง · / หรือ \\ = สไลด์: กดค้างแล้วเลื่อนนิ้วไปเฟรตเป้าหมาย ไม่ยกนิ้ว · 0→2 ใช้นิ้วกลาง · 5→7 ใช้นิ้วชี้กับนิ้วนาง · 3 ห้องท้ายคือใช้ตอกนิ้วในคอร์ดจริง Am Em C (เตรียมไว้ใช้กับคำเชยๆ) · เป้าหมาย: เสียงที่ตอก/ดึงต้องดังพอๆ กับเสียงที่ดีด เริ่ม 60 BPM", bars:() => LEG_BARS});
+TAB_LESSONS.push({id:"leg2", get videos(){ return [EP3_VIDS.h, EP3_VIDS.p, EP3_VIDS.hp, EP3_VIDS.riff, EP3_VIDS.full]; }, g:"ลูกเล่นมือซ้าย", name:"L2 DEN FINGER EP3 · ตอกนิ้วไล่ลง + ริฟ Em C G D/F#", how:"ตามคลิป DEN FINGER EP3 (youtu.be/n8_NTR9bX_o) · อินโทร: สาย 1 ตอกนิ้ว 7→8 · 5→7 · 3→5 · 2→3 แล้วดึงกลับ 2 ต่อด้วยสาย 2 เฟรต 3 · 3 · 0 · จังหวะห้องที่ 2 เป็นค่าประมาณ ฟังจากคลิปประกอบ · ริฟ: โป้งดีดโน้ตคู่ลงทีละ 8 ครั้งต่อห้อง · Em = สาย 6 ปล่อย + สาย 5 เฟรต 2 · C = สาย 5 เฟรต 3 + สาย 4 เฟรต 5 · G = สาย 6 เฟรต 3 + สาย 5 เฟรต 5 · D/F# = สาย 6 เฟรต 2 + สาย 5 เฟรต 5 · ใช้นิ้วชี้กับนิ้วนาง ย้ายทั้งท่าไปพร้อมกัน · อยากตีคอร์ดเต็มทางเดินนี้ ไปหน้าเพลง เลือก \"ทางเดิน Em C G D/F#\"", bars:() => EP3_BARS});
+TAB_LESSONS.push({id:"leg1", get videos(){ return [EP3_VIDS.h, EP3_VIDS.p, EP3_VIDS.hp]; }, g:"ลูกเล่นมือซ้าย", name:"L1 ตอกนิ้ว · ดึงนิ้ว · สไลด์", how:"h = ตอกนิ้ว: ดีดโน้ตแรก แล้วตอกนิ้วลงเฟรตถัดไปแรงๆ ไม่ต้องดีดซ้ำ · p = ดึงนิ้ว: นิ้วที่กดอยู่ดึงเกี่ยวสายลงนิดหนึ่งตอนยกออก ให้เสียงโน้ตล่างดังขึ้นเอง · / หรือ \\ = สไลด์: กดค้างแล้วเลื่อนนิ้วไปเฟรตเป้าหมาย ไม่ยกนิ้ว · 0→2 ใช้นิ้วกลาง · 5→7 ใช้นิ้วชี้กับนิ้วนาง · 3 ห้องท้ายคือใช้ตอกนิ้วในคอร์ดจริง Am Em C (เตรียมไว้ใช้กับคำเชยๆ) · เป้าหมาย: เสียงที่ตอก/ดึงต้องดังพอๆ กับเสียงที่ดีด เริ่ม 60 BPM", bars:() => LEG_BARS});
+/* Vittada Basic Unit 4 core patterns — Claude's own drills on our open-chord sets (2/1/2570) */
+function u4Bars(kind){
+  const seq = ["C","G","Am","Em","G","Em","C","D"];
+  return seq.map(c => {
+    const f = CHORDS[c].f, fr = s => Math.max(0, f[6-s]), R = bassOf(c);
+    const N = (s, p, d, also) => Object.assign(TN(s, fr(s), d || 1, p), also ? {also: also.map(x => ({s:x, f:fr(x)}))} : {});
+    let notes;
+    if (kind === "a") notes = [N(R,"p",2), N(3,"i",2), N(2,"m",2), N(1,"a",2)];
+    else if (kind === "b") notes = [N(R,"p"), N(3,"i"), N(2,"m+a",1,[1]), N(3,"i"), N(R,"p"), N(3,"i"), N(2,"m+a",1,[1]), N(3,"i")];
+    else if (kind === "c") notes = [N(R,"p"), N(3,"i"), N(2,"m"), N(1,"a"), N(2,"m"), N(3,"i"), N(2,"m"), N(3,"i")];
+    else notes = [N(R,"p"), N(3,"i"), N(2,"m"), N(3,"i"), N(1,"a"), N(2,"m"), N(3,"i"), N(2,"m")];
+    return {chord:c, notes};
+  });
+}
+const U4_HOW = "แพทเทิร์นเกาประกอบร้องจากคอร์ส Vittada Basic Unit 4 · ครูเขียนแบบฝึกเองบนคอร์ดเปิด C G Am Em / G Em C D · p = โป้งดีดเบส (สายที่ตัวเลขอยู่ล่างสุด) · i = ชี้ สาย 3 · m = กลาง สาย 2 · a = นาง สาย 1 · ตัวเลขซ้อนแนวตั้ง = ดีดพร้อมกัน · เป้า: มือขวาเดินเองได้ จนร้องเพลงไปด้วยได้";
+[["u4a","U4-1 · p i m a (ตัวละ 1 จังหวะ)","a"],
+ ["u4b","U4-2 · p i m i · m กับ a ดีดพร้อมกัน","b"],
+ ["u4c","U4-3 · p i m a m i m i","c"],
+ ["u4d","U4-4 · p i m i a m i m","d"]].forEach(([id, name, kind]) => TAB_LESSONS.push({id, name, how:U4_HOW, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)", get videos(){ return u4Vids(id); }, bars:() => u4Bars(kind)}));
 /* lesson menu in practice order (24/12/2569) — fingerpicking path first, extras and scales after */
 (() => {
   const PATH = [["pick1",1],["fs1",2],["fs2",3],["kam1",4],["kam2",4],["kam3",4],["kam4",4],["fs3",5],["fs4",6]];
@@ -2351,6 +2458,7 @@ TAB_LESSONS.push({id:"leg1", g:"ลูกเล่นมือซ้าย", nam
   const byId = id => TAB_LESSONS.find(l => l.id === id), out = [];
   PATH.forEach(([id, step]) => { const l = byId(id); if (!l) return; l.short = l.name; l.g = G1;
     l.name = "ขั้น " + step + " · " + (id.startsWith("kam") ? "คำเชยๆ " : "") + l.name; out.push(l); });
+  TAB_LESSONS.filter(l => /^u4/.test(l.id)).forEach(l => { l.short = l.name; l.g = "🎼 แพทเทิร์นเกา Unit 4 · ฝึกทุกเช้า"; out.push(l); });
   TAB_LESSONS.filter(l => /^leg/.test(l.id)).sort((a, b) => a.id < b.id ? -1 : 1).forEach(l => { l.short = l.name; l.g = "✋ ลูกเล่นมือซ้าย · ฝึกทุกเช้า"; out.push(l); });
   TAB_LESSONS.filter(l => !out.includes(l) && !/^penta/.test(l.id)).forEach(l => { l.short = l.name; l.name = (/^pick/.test(l.id) ? "ลายเกา " : "") + l.name; l.g = G2; out.push(l); });
   TAB_LESSONS.filter(l => /^penta/.test(l.id)).forEach(l => { l.g = G3; out.push(l); });
@@ -2370,7 +2478,7 @@ function buildTab(){
 const TAB_SW = 30, TAB_PADL = 46, TAB_BARPAD = 14;
 const tabBarW = () => tabBars.map(b => b.notes.reduce((a,n) => a + n.d, 0) * TAB_SW + TAB_BARPAD * 2);
 function tabSVG(b0, b1){
-  const sw = TAB_SW, padL = TAB_PADL, top = 34, sp = 17, barPad = TAB_BARPAD, hasP = tabFlat.some(n => n.p), hasT = tabFlat.some(n => n.tq && n.s === 1);
+  const hasT = tabFlat.some(n => n.tq), sw = TAB_SW, padL = TAB_PADL, top = hasT ? 48 : 34, sp = 17, barPad = TAB_BARPAD, hasP = tabFlat.some(n => n.p);
   if (b0 == null){ b0 = 0; b1 = tabBars.length; }
   const barW = tabBarW();
   const w = padL + barW.slice(b0, b1).reduce((a,b) => a + b, 0) + 8, h = top + sp*5 + (hasP ? 40 : 18);
@@ -2381,11 +2489,11 @@ function tabSVG(b0, b1){
   tabBars.forEach((b, bi) => { if (bi < b0 || bi >= b1) return;
     s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top+sp*5}" class="tab-bar"/>`;
     const lab = b.chord ? b.chord + (b.label ? " · " + b.label : "") : (b.label || "");
-    if (lab) s += `<text x="${x+barPad}" y="${top - (hasT ? 21 : 14)}" class="tab-ch">${esc(lab)}</text>`;
+    if (lab) s += `<text x="${x+barPad}" y="${top - (hasT ? 30 : 14)}" class="tab-ch">${esc(lab)}</text>`;
     x += barW[bi];
   });
   s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top+sp*5}" class="tab-bar"/>`;
-  let bx = padL, lastBi = -1, acc = 0;
+  let bx = padL, lastBi = -1, acc = 0, prevCx = null;
   tabFlat.forEach((n, i) => { if (n.bi < b0 || n.bi >= b1) return;
     if (n.bi !== lastBi){ if (lastBi >= 0) bx += barW[lastBi]; lastBi = n.bi; acc = 0; }
     const cx = bx + barPad + acc * sw + sw/2; acc += n.d;
@@ -2395,8 +2503,11 @@ function tabSVG(b0, b1){
     (n.also || []).forEach(a => { const ay = top + (a.s-1)*sp, at = String(a.f), aw = at.length > 1 ? 22 : 15;
       s += `<rect x="${cx-aw/2}" y="${ay-8.5}" width="${aw}" height="17" rx="4"/><text x="${cx}" y="${ay+5}" text-anchor="middle">${at}</text>`; });
     if (n.p) s += `<text x="${cx}" y="${top+sp*5+24}" text-anchor="middle" class="tn-p">${n.p}</text>`;
-    if (n.tq) s += `<text x="${cx - sw/2}" y="${y-9}" text-anchor="middle" class="tn-t">${esc(n.tq)}</text>`;
-    s += `</g>`;
+    if (n.tq){ const x0 = prevCx != null ? prevCx : cx - sw, mx = (x0 + cx) / 2;
+      if (n.tq === "h" || n.tq === "p"){
+        s += `<path d="M${x0+5} ${y-10} Q${mx} ${y-20} ${cx-5} ${y-10}" class="tn-slur"/><text x="${mx}" y="${y-19}" text-anchor="middle" class="tn-t">${esc(n.tq)}</text>`;
+      } else s += `<text x="${mx}" y="${y-9}" text-anchor="middle" class="tn-t">${esc(n.tq)}</text>`; }
+    s += `</g>`; prevCx = cx;
   });
   return s + `</svg>`;
 }
@@ -2457,12 +2568,24 @@ function tabMark(i){
   if (row && row !== tabMark.row){ tabMark.row = row; const r = row.getBoundingClientRect(), topSafe = 70;
     if (r.top < topSafe || r.bottom > innerHeight - 10) window.scrollBy({top: r.top - topSafe - 10, behavior: reduceMotion ? "auto" : "smooth"}); }
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-tlvid]"); if (!b) return; const v = (curLesson().videos || [])[+b.dataset.tlvid]; if (v) openVid(v); });
+document.addEventListener("click", e => { if (e.target.closest("[data-clipimport]")){ e.stopPropagation(); $("#clip-file").value = ""; $("#clip-file").click(); } }, true);
+$("#clip-file").addEventListener("change", e => { const fs = [...(e.target.files || [])]; if (fs.length) clipsImport(fs).catch(err => alertBox("นำเข้าไม่สำเร็จ: " + (err && err.message || err))); });
+function clipClose(){ const el = $("#clip-vid"); try { el.pause(); } catch(e){} el.removeAttribute("src"); el.load(); $("#clip-modal").hidden = true; if (clipUrl){ URL.revokeObjectURL(clipUrl); clipUrl = ""; } }
+$("#clip-close").addEventListener("click", clipClose);
+$("#clip-modal").addEventListener("click", e => { if (e.target.id === "clip-modal") clipClose(); });
+$$("#clip-modal [data-rate]").forEach(b => b.addEventListener("click", () => { $("#clip-vid").playbackRate = +b.dataset.rate; $$("#clip-modal [data-rate]").forEach(x => x.classList.toggle("on", x === b)); }));
+clipsLoad();
 function renderTab(){
   const l = curLesson(); buildTab();
+  try { tabBpm.refresh(); } catch(e){}
   $("#tl-pick").value = l.id;
   $("#tl-prog-row").hidden = !l.prog; $("#tl-prog-guide").hidden = !l.prog;
   if (l.prog){ $("#tl-prog").value = tabState.prog; $("#tl-pat").value = tabState.pat; }
   $("#tl-how").textContent = l.how;
+  $("#tl-legend").hidden = !tabFlat.some(n => n.tq);
+  const vids = l.videos || []; $("#tl-vids").hidden = !vids.length;
+  $("#tl-vids").innerHTML = vids.length ? `<span class="small muted">📺 ไม่เข้าใจตรงไหน ดู${esc(l.vidBy || "คลิปคุณเด่น")} ตรงหัวข้อนั้น:</span> ` + vids.map((v, k) => `<button class="btn sm ghost${hasClip(v) ? " clip-on" : ""}" data-tlvid="${k}">${esc(vidLabel(v))}</button>`).join("") + clipImportBtn(vids) : "";
   drawTabRows();
   tabBar = -1; tabShowBar(0); tabOn = null;
 }
@@ -2473,7 +2596,9 @@ $("#tl-pick").addEventListener("change", e => { stopLoop(); tabState.lesson = e.
 $("#tl-prog").addEventListener("change", e => { stopLoop(); tabState.prog = +e.target.value; saveTab(); renderTab(); });
 $("#tl-pat").addEventListener("change", e => { stopLoop(); tabState.pat = +e.target.value; saveTab(); renderTab(); });
 $("#tl-next").addEventListener("click", () => { stopLoop(); const i = TAB_LESSONS.findIndex(l => l.id === tabState.lesson); tabState.lesson = TAB_LESSONS[(i + 1) % TAB_LESSONS.length].id; saveTab(); renderTab(); });
-const tabBpm = bindBpm("#tl-bpm", "#tl-bpm-v", "data-tlbpm", "tab", 60);
+/* BPM remembered per lesson (2/1/2570): first time starts where the Today list says, then keeps each +5 */
+const lessonStartBpm = id => /^kam/.test(id) ? Math.max(50, getBpm("tab", 50)) : /^(u4|fs|pick|kam)/.test(id) ? 50 : 60;
+const tabBpm = bindBpm("#tl-bpm", "#tl-bpm-v", "data-tlbpm", () => "tab_" + tabState.lesson, () => lessonStartBpm(tabState.lesson));
 function runTab(withNotes, from){
   if (!tabT) return null;
   const per = () => 60 / tabBpm.get() / 2;
