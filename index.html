@@ -133,6 +133,7 @@ label.fld > select{width:100%}
 .song-q{width:100%;margin-top:8px;font-size:1rem;padding:9px 12px}
 .song-qres{display:flex;flex-wrap:wrap;gap:6px}
 .task .t-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.task .t-act.wide{grid-column:2 / -1;justify-content:flex-start}
 .clock{font-family:var(--f-mono);font-size:1.05rem;min-width:4.2ch;text-align:right}
 .t-metro{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 .mbtn{font:inherit;font-size:.84rem;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;line-height:1.3}
@@ -384,7 +385,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   <header class="top">
     <div>
       <p class="small muted" id="today-date"></p>
-      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.139</span></h1>
+      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.140</span></h1>
     </div>
     <div class="top-right"><div class="sync" id="sync"><i></i><span>บันทึกในเครื่องนี้</span></div><div class="seg" role="group" aria-label="ขนาดตัวอักษร"><button id="fs-down" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fs-up" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button></div><button class="btn sm" id="theme-btn">🌙 โหมดมืด</button><button class="btn sm" id="fs-btn" hidden>⛶ เต็มจอ</button></div>
   </header>
@@ -805,7 +806,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   </div>
   <div id="clip-toast" class="clip-toast" hidden role="status"></div>
   <input type="file" id="clip-file" accept="video/mp4,video/*" multiple hidden>
-  <footer>V.139 · ฉบับ 2/1/2570 (5) · คลิปตัวอย่างครู Vittada เก็บในเครื่อง: กด 📥 นำเข้าคลิปลงเครื่อง ครั้งเดียวต่อเครื่อง แล้วปุ่ม ▶ เล่นท่อนที่สอนทันทีในแอป ไม่ต้องใช้ Facebook ไม่ต้องมีเน็ต มีปรับช้า 0.5× 0.75× · แพทเทิร์นเกา Unit 4 ตอนเช้า · ตีด้วยนิ้ว สลับวัน ตีแบบ 2 / ลง ขึ้น ตบ ขึ้น · BPM จำแยกทีละบท · หน้าตีคอร์ดเล่นตรงชื่อแพทเทิร์น</footer>
+  <footer>V.140 · ฉบับ 2/1/2570 (6) · แก้หน้าวันนี้บน iPad: ข้อที่มีปุ่มคลิป ตัวหนังสือถูกบีบเป็นแนวตั้ง → ย้ายแถวปุ่มลงไปอยู่ใต้ชื่อข้อ · คลิปตัวอย่างครู Vittada เก็บในเครื่อง (📥 นำเข้าคลิปลงเครื่อง) · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน ตีแบบ 2 / ลง ขึ้น ตบ ขึ้น · BPM จำแยกทีละบท</footer>
 </div>
 
 <script>
@@ -1546,7 +1547,7 @@ function renderToday(){
           <b class="num t-bpm" id="tbpm-${r.id}">${taskBpm(r)}</b><span class="small muted">BPM</span>
           <button class="mbtn" data-act="bpm" data-d="5" aria-label="เร็วขึ้น 5">+5</button>
           ${on ? `<span class="t-beats" id="tbeats-${r.id}"><i></i><i></i><i></i><i></i></span>` : ""}</div>`; })() : ""}</div>
-      <div class="t-act">
+      <div class="t-act${(r.videos || []).length ? " wide" : ""}">
         ${running ? `<span class="clock" id="clock-${r.id}">${mmss((practiceTimer.end-Date.now())/1000)}</span><button class="btn sm" data-act="stop">หยุด</button>`
                   : ""}
         <button class="btn sm ghost" data-act="go">ไปซ้อม →</button>
