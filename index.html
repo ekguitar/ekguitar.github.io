@@ -385,7 +385,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   <header class="top">
     <div>
       <p class="small muted" id="today-date"></p>
-      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.141</span></h1>
+      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.143</span></h1>
     </div>
     <div class="top-right"><div class="sync" id="sync"><i></i><span>บันทึกในเครื่องนี้</span></div><div class="seg" role="group" aria-label="ขนาดตัวอักษร"><button id="fs-down" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fs-up" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button></div><button class="btn sm" id="theme-btn">🌙 โหมดมืด</button><button class="btn sm" id="fs-btn" hidden>⛶ เต็มจอ</button></div>
   </header>
@@ -806,7 +806,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   </div>
   <div id="clip-toast" class="clip-toast" hidden role="status"></div>
   <input type="file" id="clip-file" accept="video/mp4,video/*" multiple hidden>
-  <footer>V.141 · ฉบับ 2/1/2570 (7) · รวมตารางเป็นรายการเดียว ไม่แบ่งเช้า–เย็น 80 นาที ซ้อมไล่ตามลำดับ กดวงกลมให้เป็นสีเขียว · ตัดข้อขั้นที่ฝึกอยู่รอบเย็นที่ซ้ำ · คลิปคุณเด่น EP3 เก็บในเครื่องได้ (den-…mp4) · คลิปครู Vittada เก็บในเครื่อง · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน · BPM จำแยกทีละบท</footer>
+  <footer>V.143 · ฉบับ 2/1/2570 (9) · คลิปสอนสไลด์จริงจากคุณเด่น EP2 (สไลด์ขึ้น / · ลง \ · ขึ้น–ลง · ริฟ) ในข้อตอกนิ้ว·ดึงนิ้ว·สไลด์ (L1) แทนตัวอย่าง EP13 · ตารางรายการเดียว 80 นาที · คลิปเก็บในเครื่อง · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน · BPM จำแยกทีละบท</footer>
 </div>
 
 <script>
@@ -1167,18 +1167,24 @@ const SONG_BM = ["kamlang","daohang","wankerd","avenue","phlengthi","phit","maiw
 const songShort = id => { const x = BUILTIN_SONGS.find(s => s.id === id); return x ? x.name.split(" – ")[0] : id; };
 /* DEN FINGER EP3 timestamp links (2/1/2570) — open YouTube at the moment each topic is taught */
 const EP3V = "https://youtu.be/n8_NTR9bX_o";
+const DENPL = "https://youtube.com/playlist?list=PL2abDdpnUvrYlmfxYR4CQdoWsTe_mJdr7";
 const EP3_VIDS = {
   h:   {l:"ตอกนิ้ว h", m:"0:30", url:EP3V + "?t=30", clip:"den-ep3-1-h.mp4"},
   p:   {l:"ดึงนิ้ว p", m:"2:15", url:EP3V + "?t=135", clip:"den-ep3-2-p.mp4"},
   hp:  {l:"ตอก+ดึง 2→3→2", m:"3:45", url:EP3V + "?t=225", clip:"den-ep3-3-hp.mp4"},
   riff:{l:"ริฟ Em C G D/F#", m:"4:45", url:EP3V + "?t=285", clip:"den-ep3-4-riff.mp4"},
-  full:{l:"เล่นเต็ม", m:"7:45", url:EP3V + "?t=465", clip:"den-ep3-5-full.mp4"}
+  full:{l:"เล่นเต็ม", m:"7:45", url:EP3V + "?t=465", clip:"den-ep3-5-full.mp4"},
+  /* DEN FINGER EP2 teaches slides (พี่เอก recorded it 2/1/2570) · no direct EP2 link yet → playlist as fallback */
+  s1:{l:"สไลด์ขึ้น / (EP2)", m:"0:40", url:DENPL, clip:"den-ep2-1-up.mp4"},
+  s2:{l:"สไลด์ลง \\ (EP2)", m:"1:40", url:DENPL, clip:"den-ep2-2-down.mp4"},
+  s3:{l:"สไลด์ขึ้น–ลง (EP2)", m:"2:20", url:DENPL, clip:"den-ep2-3-both.mp4"},
+  s4:{l:"ริฟสไลด์ G D/F# Em7 Cadd2 (EP2)", m:"3:00", url:DENPL, clip:"den-ep2-4-riff.mp4"}
 };
 const ROUTINE = [
   {s:"ซ้อม", g:"วอร์มนิ้ว", id:"chromH", name:"โครมาติกแนวนอน", min:5, sub:"สาย 1→6 ไล่ถึงเฟรต 12", bpm:70, go:{tab:"fingers", ex:"chromH"}},
   {s:"ซ้อม", g:"วอร์มนิ้ว", id:"perm", name:"โครมาติกสลับนิ้ว · ชี้ นาง กลาง ก้อย", min:5, sub:"แยกประสาทนิ้วนางกับนิ้วก้อย · สาย 1→6→1 เลื่อนนิ้วชี้ทีละเฟรตถึงเฟรต 9", bpm:70, go:{tab:"fingers", ex:"perm"}},
   {s:"ซ้อม", g:"วอร์มนิ้ว", id:"legato", min:5, bpm:60,
-    get videos(){ const v = EP3_VIDS; return DAYN() % 2 ? [v.h, v.p, v.hp, v.riff, v.full] : [v.h, v.p, v.hp]; },
+    get videos(){ const v = EP3_VIDS; return DAYN() % 2 ? [v.h, v.p, v.hp, v.riff, v.full] : [v.h, v.p, v.hp, v.s1, v.s2, v.s3]; },
     get name(){ return DAYN() % 2 ? "✋ ตอกนิ้ว · L2 อินโทร + ริฟ DEN FINGER EP3" : "✋ ตอกนิ้ว · ดึงนิ้ว · สไลด์ (L1)"; },
     get go(){ return {tab:"fingers", tabl:true, lesson: DAYN() % 2 ? "leg2" : "leg1"}; }, sub:"ลูกเล่นมือซ้ายสำหรับฟิงเกอร์สไตล์ · h = ตอก · p = ดึง · / \\ = สไลด์ · เสียงที่สองต้องดังพอๆ กับเสียงแรก"},
   {s:"ซ้อม", g:"คอร์ดทาบ", id:"fbm", name:"ฝึกคอร์ด F กับ Bm", min:10, sub:"ทาบเต็มทั้ง F และ Bm · ดีดทีละสาย · ยก-วาง · สลับ F↔Bm", bpm:60, go:{tab:"chords", fb:true}},
@@ -2429,7 +2435,7 @@ const EP3_BARS = [
   {chord:"D/F#", label:"ริฟโน้ตคู่", notes:Array.from({length:8}, () => DY(6,2,5,5))}
 ];
 TAB_LESSONS.push({id:"leg2", get videos(){ return [EP3_VIDS.h, EP3_VIDS.p, EP3_VIDS.hp, EP3_VIDS.riff, EP3_VIDS.full]; }, g:"ลูกเล่นมือซ้าย", name:"L2 DEN FINGER EP3 · ตอกนิ้วไล่ลง + ริฟ Em C G D/F#", how:"ตามคลิป DEN FINGER EP3 (youtu.be/n8_NTR9bX_o) · อินโทร: สาย 1 ตอกนิ้ว 7→8 · 5→7 · 3→5 · 2→3 แล้วดึงกลับ 2 ต่อด้วยสาย 2 เฟรต 3 · 3 · 0 · จังหวะห้องที่ 2 เป็นค่าประมาณ ฟังจากคลิปประกอบ · ริฟ: โป้งดีดโน้ตคู่ลงทีละ 8 ครั้งต่อห้อง · Em = สาย 6 ปล่อย + สาย 5 เฟรต 2 · C = สาย 5 เฟรต 3 + สาย 4 เฟรต 5 · G = สาย 6 เฟรต 3 + สาย 5 เฟรต 5 · D/F# = สาย 6 เฟรต 2 + สาย 5 เฟรต 5 · ใช้นิ้วชี้กับนิ้วนาง ย้ายทั้งท่าไปพร้อมกัน · อยากตีคอร์ดเต็มทางเดินนี้ ไปหน้าเพลง เลือก \"ทางเดิน Em C G D/F#\"", bars:() => EP3_BARS});
-TAB_LESSONS.push({id:"leg1", get videos(){ return [EP3_VIDS.h, EP3_VIDS.p, EP3_VIDS.hp]; }, g:"ลูกเล่นมือซ้าย", name:"L1 ตอกนิ้ว · ดึงนิ้ว · สไลด์", how:"h = ตอกนิ้ว: ดีดโน้ตแรก แล้วตอกนิ้วลงเฟรตถัดไปแรงๆ ไม่ต้องดีดซ้ำ · p = ดึงนิ้ว: นิ้วที่กดอยู่ดึงเกี่ยวสายลงนิดหนึ่งตอนยกออก ให้เสียงโน้ตล่างดังขึ้นเอง · / หรือ \\ = สไลด์: กดค้างแล้วเลื่อนนิ้วไปเฟรตเป้าหมาย ไม่ยกนิ้ว · 0→2 ใช้นิ้วกลาง · 5→7 ใช้นิ้วชี้กับนิ้วนาง · 3 ห้องท้ายคือใช้ตอกนิ้วในคอร์ดจริง Am Em C (เตรียมไว้ใช้กับคำเชยๆ) · เป้าหมาย: เสียงที่ตอก/ดึงต้องดังพอๆ กับเสียงที่ดีด เริ่ม 60 BPM", bars:() => LEG_BARS});
+TAB_LESSONS.push({id:"leg1", get videos(){ return [EP3_VIDS.h, EP3_VIDS.p, EP3_VIDS.hp, EP3_VIDS.s1, EP3_VIDS.s2, EP3_VIDS.s3, EP3_VIDS.s4]; }, g:"ลูกเล่นมือซ้าย", name:"L1 ตอกนิ้ว · ดึงนิ้ว · สไลด์", how:"h = ตอกนิ้ว: ดีดโน้ตแรก แล้วตอกนิ้วลงเฟรตถัดไปแรงๆ ไม่ต้องดีดซ้ำ · p = ดึงนิ้ว: นิ้วที่กดอยู่ดึงเกี่ยวสายลงนิดหนึ่งตอนยกออก ให้เสียงโน้ตล่างดังขึ้นเอง · / หรือ \\ = สไลด์: กดค้างแล้วเลื่อนนิ้วไปเฟรตเป้าหมาย ไม่ยกนิ้ว · 0→2 ใช้นิ้วกลาง · 5→7 ใช้นิ้วชี้กับนิ้วนาง · 3 ห้องท้ายคือใช้ตอกนิ้วในคอร์ดจริง Am Em C (เตรียมไว้ใช้กับคำเชยๆ) · เป้าหมาย: เสียงที่ตอก/ดึงต้องดังพอๆ กับเสียงที่ดีด เริ่ม 60 BPM", bars:() => LEG_BARS});
 /* Vittada Basic Unit 4 core patterns — Claude's own drills on our open-chord sets (2/1/2570) */
 function u4Bars(kind){
   const seq = ["C","G","Am","Em","G","Em","C","D"];
