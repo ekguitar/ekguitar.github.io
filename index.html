@@ -385,7 +385,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   <header class="top">
     <div>
       <p class="small muted" id="today-date"></p>
-      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.143</span></h1>
+      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.144</span></h1>
     </div>
     <div class="top-right"><div class="sync" id="sync"><i></i><span>บันทึกในเครื่องนี้</span></div><div class="seg" role="group" aria-label="ขนาดตัวอักษร"><button id="fs-down" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fs-up" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button></div><button class="btn sm" id="theme-btn">🌙 โหมดมืด</button><button class="btn sm" id="fs-btn" hidden>⛶ เต็มจอ</button></div>
   </header>
@@ -593,6 +593,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
           <div class="lh"><span class="lh-tag">F · ทาบเฟรต 1</span><div id="fb-dF"></div></div>
           <div class="lh"><span class="lh-tag">Bm · ทาบเฟรต 2</span><div id="fb-dBm"></div></div>
         </div>
+        <p><button class="btn sm" id="fb-tab-go">🎼 ดูแท็ป 5 ขั้น · เกาด้วยนิ้ว (มีเสียงให้ฟัง)</button></p>
         <details class="tab-guide">
           <summary>✋ ท่าจับที่ถูก (อ่านก่อนเริ่ม · กดเพื่อเปิด / ปิด)</summary>
           <ul>
@@ -806,7 +807,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   </div>
   <div id="clip-toast" class="clip-toast" hidden role="status"></div>
   <input type="file" id="clip-file" accept="video/mp4,video/*" multiple hidden>
-  <footer>V.143 · ฉบับ 2/1/2570 (9) · คลิปสอนสไลด์จริงจากคุณเด่น EP2 (สไลด์ขึ้น / · ลง \ · ขึ้น–ลง · ริฟ) ในข้อตอกนิ้ว·ดึงนิ้ว·สไลด์ (L1) แทนตัวอย่าง EP13 · ตารางรายการเดียว 80 นาที · คลิปเก็บในเครื่อง · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน · BPM จำแยกทีละบท</footer>
+  <footer>V.144 · ฉบับ 2/1/2570 (10) · แท็ปฝึก F ↔ Bm เกาด้วยนิ้ว 5 ขั้น (ปุ่ม 🎼 ในการ์ดคอร์ด F กับ Bm) · คลิปสอนสไลด์คุณเด่น EP2 · ตารางรายการเดียว 80 นาที · คลิปเก็บในเครื่อง · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน · BPM จำแยกทีละบท</footer>
 </div>
 
 <script>
@@ -2455,6 +2456,27 @@ const U4_HOW = "แพทเทิร์นเกาประกอบร้อ�
  ["u4b","U4-2 · p i m i · m กับ a ดีดพร้อมกัน","b"],
  ["u4c","U4-3 · p i m a m i m i","c"],
  ["u4d","U4-4 · p i m i a m i m","d"]].forEach(([id, name, kind]) => TAB_LESSONS.push({id, name, how:U4_HOW, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)", get videos(){ return u4Vids(id); }, bars:() => u4Bars(kind)}));
+/* F ↔ Bm barre drill played with fingers, no pick (2/1/2570) — follows the 5 steps of the F/Bm card */
+function fbBars(){
+  const fr = (c, s) => Math.max(0, CHORDS[c].f[6-s]);
+  const N = (c, s, p, d) => TN(s, fr(c, s), d || 1, p);
+  const R = {F:6, Bm:5};
+  const arp = c => (c === "F" ? [6,5,4] : [5,4]).map(s => N(c, s, "p")).concat([N(c,3,"i"), N(c,2,"m"), N(c,1,"a")]).concat([{rest:true, d: c === "F" ? 2 : 3}]);
+  const pinch = c => Object.assign(N(c, R[c], "p+ima", 2), {also:[3,2,1].map(s => ({s, f:fr(c, s)}))});
+  const lift = c => [pinch(c), {rest:true, d:2}, pinch(c), {rest:true, d:2}];
+  const pima = c => [N(c, R[c], "p", 2), N(c,3,"i",2), N(c,2,"m",2), N(c,1,"a",2)];
+  return [
+    {chord:"F", label:"ขั้น 1 · ดีดทีละสาย F", notes:arp("F")},
+    {chord:"F", label:"ขั้น 2 · หนีบ–ยก–วาง F", notes:lift("F")},
+    {chord:"Bm", label:"ขั้น 3 · ดีดทีละสาย Bm", notes:arp("Bm")},
+    {chord:"Bm", label:"ขั้น 4 · หนีบ–ยก–วาง Bm", notes:lift("Bm")},
+    {chord:"F", label:"ขั้น 5 · เปลี่ยน F↔Bm", notes:pima("F")},
+    {chord:"Bm", label:"", notes:pima("Bm")},
+    {chord:"F", label:"", notes:pima("F")},
+    {chord:"Bm", label:"", notes:pima("Bm")}
+  ];
+}
+TAB_LESSONS.push({id:"fbtab", name:"F ↔ Bm เกาด้วยนิ้ว (5 ขั้น)", how:"มือซ้ายคือเป้าหลัก: ทาบให้ทุกสายดังชัด · มือขวาใช้นิ้ว ไม่ใช้ปิ๊ก · ขั้น 1, 3: โป้ง (p) ดีดสายเบส i m a ดีดสาย 3 2 1 ไล่ทีละตัว ฟังว่าสายไหนบอด · ขั้น 2, 4: หนีบพร้อมกัน (ตัวเลขซ้อนแนวตั้ง) แล้วยกมือซ้ายออก วางกลับ หนีบอีกครั้ง · ขั้น 5: ลาย p i m a (U4-1) คอร์ดละห้อง · ถ้ามือซ้ายเริ่มหลุด กลับไปดีดทีละสายช้าๆ ก่อน", bars:fbBars});
 /* lesson menu in practice order (24/12/2569) — fingerpicking path first, extras and scales after */
 (() => {
   const PATH = [["pick1",1],["fs1",2],["fs2",3],["kam1",4],["kam2",4],["kam3",4],["kam4",4],["fs3",5],["fs4",6]];
@@ -2463,6 +2485,7 @@ const U4_HOW = "แพทเทิร์นเกาประกอบร้อ�
   PATH.forEach(([id, step]) => { const l = byId(id); if (!l) return; l.short = l.name; l.g = G1;
     l.name = "ขั้น " + step + " · " + (id.startsWith("kam") ? "คำเชยๆ " : "") + l.name; out.push(l); });
   TAB_LESSONS.filter(l => /^u4/.test(l.id)).forEach(l => { l.short = l.name; l.g = "🎼 แพทเทิร์นเกา Unit 4 · ฝึกทุกเช้า"; out.push(l); });
+  TAB_LESSONS.filter(l => l.id === "fbtab").forEach(l => { l.short = l.name; l.g = "🖐 คอร์ดทาบ F · Bm · ฝึกทุกวัน"; out.push(l); });
   TAB_LESSONS.filter(l => /^leg/.test(l.id)).sort((a, b) => a.id < b.id ? -1 : 1).forEach(l => { l.short = l.name; l.g = "✋ ลูกเล่นมือซ้าย · ฝึกทุกเช้า"; out.push(l); });
   TAB_LESSONS.filter(l => !out.includes(l) && !/^penta/.test(l.id)).forEach(l => { l.short = l.name; l.name = (/^pick/.test(l.id) ? "ลายเกา " : "") + l.name; l.g = G2; out.push(l); });
   TAB_LESSONS.filter(l => /^penta/.test(l.id)).forEach(l => { l.g = G3; out.push(l); });
@@ -2580,6 +2603,7 @@ $("#clip-close").addEventListener("click", clipClose);
 $("#clip-modal").addEventListener("click", e => { if (e.target.id === "clip-modal") clipClose(); });
 $$("#clip-modal [data-rate]").forEach(b => b.addEventListener("click", () => { $("#clip-vid").playbackRate = +b.dataset.rate; $$("#clip-modal [data-rate]").forEach(x => x.classList.toggle("on", x === b)); }));
 clipsLoad();
+$("#fb-tab-go").addEventListener("click", () => goTask({go:{tab:"fingers", tabl:true, lesson:"fbtab"}}));
 function renderTab(){
   const l = curLesson(); buildTab();
   try { tabBpm.refresh(); } catch(e){}
