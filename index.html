@@ -385,7 +385,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   <header class="top">
     <div>
       <p class="small muted" id="today-date"></p>
-      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.140</span></h1>
+      <h1>ห้องซ้อมกีต้า <span class="app-ver">V.141</span></h1>
     </div>
     <div class="top-right"><div class="sync" id="sync"><i></i><span>บันทึกในเครื่องนี้</span></div><div class="seg" role="group" aria-label="ขนาดตัวอักษร"><button id="fs-down" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fs-up" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button></div><button class="btn sm" id="theme-btn">🌙 โหมดมืด</button><button class="btn sm" id="fs-btn" hidden>⛶ เต็มจอ</button></div>
   </header>
@@ -413,7 +413,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
         </div>
       </div>
       <div class="card">
-        <div class="spread"><h2 id="plan-title">ตารางซ้อมตอนเช้า</h2><span class="small muted">กดวงกลมเมื่อซ้อมเสร็จ หรือกดจับเวลา</span></div>
+        <div class="spread"><h2 id="plan-title">ตารางซ้อม</h2><span class="small muted">ซ้อมถึงข้อไหน กดวงกลมให้เป็นสีเขียว</span></div>
         <div class="tasks" id="tasks"></div>
       </div>
       <div class="card">
@@ -806,7 +806,7 @@ footer{font-size:.78rem;color:var(--muted);padding-bottom:24px}
   </div>
   <div id="clip-toast" class="clip-toast" hidden role="status"></div>
   <input type="file" id="clip-file" accept="video/mp4,video/*" multiple hidden>
-  <footer>V.140 · ฉบับ 2/1/2570 (6) · แก้หน้าวันนี้บน iPad: ข้อที่มีปุ่มคลิป ตัวหนังสือถูกบีบเป็นแนวตั้ง → ย้ายแถวปุ่มลงไปอยู่ใต้ชื่อข้อ · คลิปตัวอย่างครู Vittada เก็บในเครื่อง (📥 นำเข้าคลิปลงเครื่อง) · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน ตีแบบ 2 / ลง ขึ้น ตบ ขึ้น · BPM จำแยกทีละบท</footer>
+  <footer>V.141 · ฉบับ 2/1/2570 (7) · รวมตารางเป็นรายการเดียว ไม่แบ่งเช้า–เย็น 80 นาที ซ้อมไล่ตามลำดับ กดวงกลมให้เป็นสีเขียว · ตัดข้อขั้นที่ฝึกอยู่รอบเย็นที่ซ้ำ · คลิปคุณเด่น EP3 เก็บในเครื่องได้ (den-…mp4) · คลิปครู Vittada เก็บในเครื่อง · แพทเทิร์นเกา Unit 4 · ตีด้วยนิ้ว สลับวัน · BPM จำแยกทีละบท</footer>
 </div>
 
 <script>
@@ -1168,43 +1168,40 @@ const songShort = id => { const x = BUILTIN_SONGS.find(s => s.id === id); return
 /* DEN FINGER EP3 timestamp links (2/1/2570) — open YouTube at the moment each topic is taught */
 const EP3V = "https://youtu.be/n8_NTR9bX_o";
 const EP3_VIDS = {
-  h:   {l:"ตอกนิ้ว h · 0:30", url:EP3V + "?t=30"},
-  p:   {l:"ดึงนิ้ว p · 2:15", url:EP3V + "?t=135"},
-  hp:  {l:"ตอก+ดึง 2→3→2 · 3:45", url:EP3V + "?t=225"},
-  riff:{l:"ริฟ Em C G D/F# · 4:45", url:EP3V + "?t=285"},
-  full:{l:"เล่นเต็ม · 7:45", url:EP3V + "?t=465"}
+  h:   {l:"ตอกนิ้ว h", m:"0:30", url:EP3V + "?t=30", clip:"den-ep3-1-h.mp4"},
+  p:   {l:"ดึงนิ้ว p", m:"2:15", url:EP3V + "?t=135", clip:"den-ep3-2-p.mp4"},
+  hp:  {l:"ตอก+ดึง 2→3→2", m:"3:45", url:EP3V + "?t=225", clip:"den-ep3-3-hp.mp4"},
+  riff:{l:"ริฟ Em C G D/F#", m:"4:45", url:EP3V + "?t=285", clip:"den-ep3-4-riff.mp4"},
+  full:{l:"เล่นเต็ม", m:"7:45", url:EP3V + "?t=465", clip:"den-ep3-5-full.mp4"}
 };
 const ROUTINE = [
-  {s:"เช้า", g:"วอร์มนิ้ว", id:"chromH", name:"โครมาติกแนวนอน", min:5, sub:"สาย 1→6 ไล่ถึงเฟรต 12", bpm:70, go:{tab:"fingers", ex:"chromH"}},
-  {s:"เช้า", g:"วอร์มนิ้ว", id:"perm", name:"โครมาติกสลับนิ้ว · ชี้ นาง กลาง ก้อย", min:5, sub:"แยกประสาทนิ้วนางกับนิ้วก้อย · สาย 1→6→1 เลื่อนนิ้วชี้ทีละเฟรตถึงเฟรต 9", bpm:70, go:{tab:"fingers", ex:"perm"}},
-  {s:"เช้า", g:"วอร์มนิ้ว", id:"legato", min:5, bpm:60,
+  {s:"ซ้อม", g:"วอร์มนิ้ว", id:"chromH", name:"โครมาติกแนวนอน", min:5, sub:"สาย 1→6 ไล่ถึงเฟรต 12", bpm:70, go:{tab:"fingers", ex:"chromH"}},
+  {s:"ซ้อม", g:"วอร์มนิ้ว", id:"perm", name:"โครมาติกสลับนิ้ว · ชี้ นาง กลาง ก้อย", min:5, sub:"แยกประสาทนิ้วนางกับนิ้วก้อย · สาย 1→6→1 เลื่อนนิ้วชี้ทีละเฟรตถึงเฟรต 9", bpm:70, go:{tab:"fingers", ex:"perm"}},
+  {s:"ซ้อม", g:"วอร์มนิ้ว", id:"legato", min:5, bpm:60,
     get videos(){ const v = EP3_VIDS; return DAYN() % 2 ? [v.h, v.p, v.hp, v.riff, v.full] : [v.h, v.p, v.hp]; },
     get name(){ return DAYN() % 2 ? "✋ ตอกนิ้ว · L2 อินโทร + ริฟ DEN FINGER EP3" : "✋ ตอกนิ้ว · ดึงนิ้ว · สไลด์ (L1)"; },
     get go(){ return {tab:"fingers", tabl:true, lesson: DAYN() % 2 ? "leg2" : "leg1"}; }, sub:"ลูกเล่นมือซ้ายสำหรับฟิงเกอร์สไตล์ · h = ตอก · p = ดึง · / \\ = สไลด์ · เสียงที่สองต้องดังพอๆ กับเสียงแรก"},
-  {s:"เช้า", g:"คอร์ดทาบ", id:"fbm", name:"ฝึกคอร์ด F กับ Bm", min:10, sub:"ทาบเต็มทั้ง F และ Bm · ดีดทีละสาย · ยก-วาง · สลับ F↔Bm", bpm:60, go:{tab:"chords", fb:true}},
-  {s:"เช้า", g:"ตีคอร์ด (ไม่ให้ลืมมือ)", id:"r1", min:5, bpm:60, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)",
+  {s:"ซ้อม", g:"คอร์ดทาบ", id:"fbm", name:"ฝึกคอร์ด F กับ Bm", min:10, sub:"ทาบเต็มทั้ง F และ Bm · ดีดทีละสาย · ยก-วาง · สลับ F↔Bm", bpm:60, go:{tab:"chords", fb:true}},
+  {s:"ซ้อม", g:"ตีคอร์ด (ไม่ให้ลืมมือ)", id:"r1", min:5, bpm:60, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)",
     get videos(){ return [VTV("u3strum", "แกว่งมือตีด้วยนิ้ว", "6:35", "vt-r1-1-swing.mp4"), VTV("u3strum", "ครูตีให้ดู ไม่ใช้ปิ๊ก", "7:55", "vt-r1-2-strum.mp4")].concat(DAYN() % 2 ? [VTV("u3strum", "อธิบาย ลง ขึ้น ตบ ขึ้น", "9:00", "vt-r1-3-dudu-explain.mp4"), VTV("u3strum", "ครูเล่นให้ดู", "10:35", "vt-r1-4-dudu-play.mp4"), VTV("u3slap", "วิธีตบสาย", "7:50 (อีกคลิป)", "vt-r1-5-slap.mp4")] : []).filter(Boolean); },
     get name(){ return DAYN() % 2 ? "ลง ขึ้น ตบ ขึ้น · แกว่งมือ + ตบสายจังหวะ 2 กับ 4" : "ตีแบบ 2 · ลง ลง ขึ้น ขึ้น ลง ลง"; },
     get sub(){ return ["ชุด C G Am Em", "ชุด G Em Am D", "ชุด Am F C G"][DAYN() % 3] + " · ✋ ตีด้วยนิ้ว ไม่ใช้ปิ๊ก: ลง = หลังเล็บนิ้วชี้ · ขึ้น = เนื้อปลายนิ้วชี้ · ข้อมือหลวมๆ เหมือนสะบัดน้ำ" + (DAYN() % 2 ? " · มือแกว่ง ลง ขึ้น ลง ขึ้น ไม่หยุด · ✕ = ตบสาย: ฝ่ามือขวาตบลงบนสายทุกเส้นให้เสียงตาย 'ชั๊ก' ตรงจังหวะ 2 กับ 4 · ตามแบบฝึกหัด 9 Unit 3 · คล่องแล้ว (ราว 2 สัปดาห์) ค่อยขยับไปแบบ 2 + ตบ" : " · จังหวะหลักที่ใช้เกือบทุกเพลง · วนชุดคอร์ดหลัก 3 ชุด วันละชุด · พรุ่งนี้เป็นแบบมีตบสาย"); },
     get go(){ return {tab:"rhythm", pat: DAYN() % 2 ? "p0x" : "p1", set: ["s1", "s2", "f2"][DAYN() % 3]}; }},
-  {s:"เช้า", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"u4", min:5, bpm:50, pass:true, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)",
+  {s:"ซ้อม", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"u4", min:5, bpm:50, pass:true, vidBy:"คลิปครู Vittada (กลุ่มคอร์ส)",
     get videos(){ return u4Vids(U4_SEQ[u4Stage()]); },
     get name(){ return "🎼 แพทเทิร์นเกา Unit 4 · " + lessonName(U4_SEQ[u4Stage()]); }, sub:"จากคอร์ส Vittada Basic Unit 4 · แพทเทิร์นเกาประกอบร้อง 4 แบบหลัก · เริ่ม 50 BPM ครบ 3 รอบไม่ผิดค่อย +5 · ถึง 70 สบายแล้วกด ✓ ผ่าน ไปแบบถัดไป",
     get go(){ return {tab:"fingers", tabl:true, lesson:U4_SEQ[u4Stage()]}; }},
-  {s:"เช้า", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"fsNow", min:15, bpm:50, pass:true,
+  {s:"ซ้อม", g:"ฟิงเกอร์สไตล์ (เน้น)", id:"fsNow", min:15, bpm:50, pass:true,
     get name(){ return "⭐ " + lessonName(fsSeqAt(0)); }, sub:"ขั้นที่ฝึกอยู่ · เริ่ม 50 BPM ครบ 3 รอบไม่ผิดค่อย +5 · ถึง 70 สบายแล้วกด ✓ ผ่านขั้นนี้แล้ว",
     get go(){ return {tab:"fingers", tabl:true, lesson:fsSeqAt(0)}; }},
-  {s:"เย็น", g:"ฟิงเกอร์สไตล์ รอบเย็น (เน้น)", id:"fsNowE", min:15, bpm:50, pass:true,
-    get name(){ return "⭐ รอบเย็น · " + lessonName(fsSeqAt(0)); }, sub:"ขั้นเดียวกับตอนเช้า · ซ้ำให้มือจำ · ค่อยๆ เพิ่ม BPM",
-    get go(){ return {tab:"fingers", tabl:true, lesson:fsSeqAt(0)}; }},
-  {s:"เย็น", g:"เกาคำเชยๆ (เน้น)", id:"kamE1", min:3, bpm:50, name:"คำเชยๆ · 6.1 อินโทร", sub:"C Em Dm C", go:{tab:"fingers", tabl:true, lesson:"kam1"}},
-  {s:"เย็น", g:"เกาคำเชยๆ (เน้น)", id:"kamE2", min:6, bpm:50, name:"คำเชยๆ · 6.2 ท่อน A", sub:"ตั้งขนาดแท็ป เล็ก จะเห็นครบทั้งท่อน", go:{tab:"fingers", tabl:true, lesson:"kam2"}},
-  {s:"เย็น", g:"เกาคำเชยๆ (เน้น)", id:"kamE3", min:6, bpm:50, name:"คำเชยๆ · 6.3 ท่อน * (ฮุก)", sub:"ระวังช่วงครึ่งห้อง", go:{tab:"fingers", tabl:true, lesson:"kam3"}},
-  {s:"เย็น", g:"เกาคำเชยๆ (เน้น)", id:"kamE4", min:5, bpm:50, name:"คำเชยๆ · 6.4 ท่อน **", sub:"จบด้วย C", go:{tab:"fingers", tabl:true, lesson:"kam4"}},
-  {s:"เย็น", g:"ฮัมไปเกาไป (ทางไปถึงเป้า)", id:"humE", min:5, bpm:45, name:"🎤 ฮัมทำนองไปพร้อมเกา · คำเชยๆ",
+  {s:"ซ้อม", g:"เกาคำเชยๆ (เน้น)", id:"kamE1", min:3, bpm:50, name:"คำเชยๆ · 6.1 อินโทร", sub:"C Em Dm C", go:{tab:"fingers", tabl:true, lesson:"kam1"}},
+  {s:"ซ้อม", g:"เกาคำเชยๆ (เน้น)", id:"kamE2", min:6, bpm:50, name:"คำเชยๆ · 6.2 ท่อน A", sub:"ตั้งขนาดแท็ป เล็ก จะเห็นครบทั้งท่อน", go:{tab:"fingers", tabl:true, lesson:"kam2"}},
+  {s:"ซ้อม", g:"เกาคำเชยๆ (เน้น)", id:"kamE3", min:6, bpm:50, name:"คำเชยๆ · 6.3 ท่อน * (ฮุก)", sub:"ระวังช่วงครึ่งห้อง", go:{tab:"fingers", tabl:true, lesson:"kam3"}},
+  {s:"ซ้อม", g:"เกาคำเชยๆ (เน้น)", id:"kamE4", min:5, bpm:50, name:"คำเชยๆ · 6.4 ท่อน **", sub:"จบด้วย C", go:{tab:"fingers", tabl:true, lesson:"kam4"}},
+  {s:"ซ้อม", g:"ฮัมไปเกาไป (ทางไปถึงเป้า)", id:"humE", min:5, bpm:45, name:"🎤 ฮัมทำนองไปพร้อมเกา · คำเชยๆ",
     sub:"เลือกท่อนที่คล่องที่สุด · เกาช้าๆ แล้วฮัมทำนองตาม ยังไม่ต้องร้องเป็นคำ · มือขวาห้ามหยุด หลุดก็เริ่มใหม่ · คล่องแล้วค่อยร้องเป็นคำ",
     go:{tab:"fingers", tabl:true, lesson:"kam2"}},
-  {s:"เย็น", g:"ตีคอร์ดร้องเพลง (ไม่ให้ลืมมือ)", min:5,
+  {s:"ซ้อม", g:"ตีคอร์ดร้องเพลง (ไม่ให้ลืมมือ)", min:5,
     get id(){ return ["songSen", "songF", "songBlood", "songBm"][DAYN() % 4]; },
     get name(){ const d = DAYN() % 4, a = d === 1 ? SONG_F : SONG_BM, x = a[Math.floor(DAYN() / 4) % a.length];
       return d === 0 ? "ตีคอร์ดร้อง · เส้นบางๆ" : d === 2 ? "ตีคอร์ดร้อง · เลือดกรุ๊ปบี" : (d === 1 ? "ตีคอร์ดร้อง · มี F · " : "ตีคอร์ดร้อง · มี Bm · ") + songShort(x); },
@@ -1263,13 +1260,13 @@ async function clipsImport(files){
   let n = 0, skip = 0;
   for (const f of files){
     const name = String(f.name || "").normalize("NFC").toLowerCase();
-    if (!/^vt-[a-z0-9-]+\.mp4$/.test(name)){ skip++; continue; }
+    if (!/^(vt|den)-[a-z0-9-]+\.mp4$/.test(name)){ skip++; continue; }
     const blob = new Blob([await f.arrayBuffer()], {type:"video/mp4"});
     await CLIPDB.run("readwrite", st => st.put(blob, name)); n++;
   }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
   await clipsLoad();
-  alertBox(n ? `นำเข้าคลิปแล้ว ${n} ไฟล์ ✅ กดปุ่ม ▶ ในข้อซ้อมได้เลย` + (skip ? ` (ข้ามไฟล์อื่น ${skip} ไฟล์)` : "") : "ไม่พบไฟล์คลิป vt-…mp4 · เลือกไฟล์จากโฟลเดอร์คลิปที่ครูส่งให้");
+  alertBox(n ? `นำเข้าคลิปแล้ว ${n} ไฟล์ ✅ กดปุ่ม ▶ ในข้อซ้อมได้เลย` + (skip ? ` (ข้ามไฟล์อื่น ${skip} ไฟล์)` : "") : "ไม่พบไฟล์คลิป (vt-… หรือ den-…mp4) · เลือกไฟล์จากโฟลเดอร์คลิปที่ครูส่งให้");
 }
 let clipUrl = "";
 async function openVid(v){
@@ -1535,7 +1532,7 @@ function renderToday(){
   $("#strip").innerHTML = strip;
   let lastG = "", lastS = ""; const gsum = g => ROUTINE.filter(x=>x.g===g).reduce((a,x)=>a+x.min,0), ssum = v => ROUTINE.filter(x=>x.s===v).reduce((a,x)=>a+x.min,0);
   $("#tasks").innerHTML = ROUTINE.map(r => {
-    const shead = r.s !== lastS ? (lastS = r.s, `<div class="t-sess">${r.s === "เช้า" ? "☀️ ตอนเช้า · ข้อหลัก" : r.s === "เย็น" ? "🌙 ตอนเย็น · ข้อหลัก เน้นเกา" : "➕ เสริม · ถ้าว่าง"}<span>${ssum(r.s) ? ssum(r.s) + " นาที" : "ไม่บังคับ"}</span></div>`) : "";
+    const shead = r.s !== lastS ? (lastS = r.s, `<div class="t-sess">${r.s === "ซ้อม" ? "🎸 ข้อหลัก · ซ้อมไล่ตามลำดับ" : "➕ เสริม · ถ้าว่าง"}<span>${ssum(r.s) ? ssum(r.s) + " นาที" : "ไม่บังคับ"}</span></div>`) : "";
     const head = shead + (r.g !== lastG ? (lastG = r.g, `<div class="t-group"><span>${esc(r.g)}</span><span>${gsum(r.g) ? gsum(r.g) + " นาที" : ""}</span></div>`) : "");
     const isDone = r.id in done, running = practiceTimer && practiceTimer.id === r.id;
     return head + `<div class="task ${isDone?"done":""}" data-task="${r.id}">
@@ -1561,7 +1558,7 @@ function renderToday(){
       <input type="search" class="song-q" id="lib-q" placeholder="🔍 ค้นหาเพลง · พิมพ์บางคำของชื่อเพลงหรือศิลปิน" value="${esc(libQ)}" aria-label="ค้นหาเพลงในคลังเพลง">
       <div class="lib-list" id="lib-list">${allSongs().map(x=>`<button class="lib-song" data-gosong="${esc(x.id)}" data-sname="${esc(x.name)}"${songHit(x.name, libQ) ? "" : " hidden"}>${esc(x.name.split(" – ")[0])}</button>`).join("")}</div><p class="small muted" id="lib-none"${allSongs().some(x => songHit(x.name, libQ)) ? " hidden" : ""}>ไม่เจอเพลงที่มีคำนี้</p></div></div>`;
   $("#tip").textContent = TIPS[Math.floor(Date.now()/86400000) % TIPS.length];
-  $("#plan-title").textContent = `ตารางซ้อม · เช้า ${ROUTINE.filter(r => r.s === "เช้า").reduce((a,r) => a + r.min, 0)} + เย็น ${ROUTINE.filter(r => r.s === "เย็น").reduce((a,r) => a + r.min, 0)} นาที`; $("#st-goal").textContent = PLAN_MIN;
+  $("#plan-title").textContent = `ตารางซ้อม · ${ROUTINE.filter(r => r.s === "ซ้อม").reduce((a,r) => a + r.min, 0)} นาที`; $("#st-goal").textContent = PLAN_MIN;
 }
 let libQ = "";
 const normQ = t => String(t || "").toLowerCase().replace(/[\s\-–—_().,'"!?:]+/g, "");
